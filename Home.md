@@ -44,7 +44,7 @@ In this Overcview the following topics will elaborated on:
 The base structure of every libgdx application. 
 
 ```java
-public class SomeLevel {
+public class SomeLevel extends ApplicationAdapter {
 
     @Override
     public void create() {
