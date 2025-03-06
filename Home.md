@@ -153,15 +153,16 @@ With ECS, you break down the game objects into three parts:
 
 **Components:**
 
-Position: Holds x and y coordinates.
-Velocity: Holds movement speed in x and y directions.
+- Position: Holds x and y coordinates.
+- Velocity: Holds movement speed in x and y directions.
 
 **Entity:**
 
-Simply a container to hold components (e.g., a player entity might have both a Position and a Velocity component).
-System:
+- Simply a container to hold components (e.g., a player entity might have both a Position and a Velocity component).
 
-**MovementSystem:**
+**System:**
+
+MovementSystem:
 
 Iterates over entities that have both Position and Velocity components and updates their positions based on the velocity.
 
