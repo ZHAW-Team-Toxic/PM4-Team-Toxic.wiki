@@ -116,7 +116,7 @@ The Automap feature allows you to define rules for automatically placing tiles o
 
 ## Properties
 
-Properties in Tiled are used to add extra metadata to tiles, tilesets, and objects. This metadata can then be accessed and interpreted by your game’s logic.
+Properties in Tiled are used to add extra metadata to tiles, tilesets, and objects. This metadata can then be accessed and interpreted by your game’s logic (such as isSpawn, nontraversable, buildable etc.).
 
 ### Tile Properties
 
