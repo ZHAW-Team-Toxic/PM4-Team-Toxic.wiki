@@ -1,7 +1,7 @@
 # Frontier WIKI
 
-1. Libgdx general Concepts
-2. Libgdx Demo Example
+1. [Libgdx general Concepts](#libgdx-general-concepts)
+2. [Libgdx Demo Example](#libgdx-demo-examples)
 
 
 ## Libgdx general Concepts
@@ -62,6 +62,8 @@ public class SomeLevel extends ApplicationAdapter {
     }
 }
 ```
+**Common Mistake:**  
+Do not load heavy resources inside **render()**, as it runs every frame. Instead, load assets in **create()** and release them in dispose().
 
 ### Viewports
 
@@ -245,3 +247,321 @@ For designing tile maps this editor is often used: https://www.mapeditor.org/
 #### Saving
 
 This can be done by converting entities and game state to json and saving it to the disk.
+
+
+## Libgdx Demo examples
+
+In the below chapters some small code demos are shown on how to use certain elements.
+In our project we will have to rely for certains classes on wrappers, because some libGDX elements cannot be mocked efficiently.
+
+Some of the resources from libGDX need to be actively `disposed` to free up resources. Performance issues and weird behaviours may occur when certain resources are not properly disposed of.
+
+### Textures
+A Texture is used to load an images file (e.g., PNG, JPG) for rendering. These resources are then stored in the GPU for fast rendering.
+When textures are not needed anymore they need to be disposed of to free up resources. 
+`Texture needs to be disposed`
+
+```java
+//Load an image
+Texture texture = new Texture("my_texture.png"); 
+
+//dispose an texture
+texure.dispose();
+```
+
+### TextureRegion
+A TextureRegion in LibGDX represents a part of a Texture. Instead of drawing an entire texture, TextureRegion allows you to define a specific portion of a texture to be rendered. This is useful for sprite sheets, animations, and texture atlases.
+
+```java
+Texture texture = new Texture("spritesheet.png");
+// Define a region (x:20, y:20, width:50, height:50)
+TextureRegion region = new TextureRegion(texture, 20, 20, 50, 50);
+```
+Instead of loading multiple small images, TextureRegion allows extracting different parts of a larger texture.
+
+### SpriteBatch (use the SpriteBatchWrapper)
+
+A SpriteBatch is a low-level rendering tool in LibGDX that allows you to efficiently draw multiple textures in a single batch, minimizing OpenGL calls and improving performance.
+`Spritebatch needs to be disposed`
+
+```java
+    SpriteBatch batch;
+    Texture texture;
+
+    @Override
+    public void create() {
+        batch = new SpriteBatch();
+        texture = new Texture("my_texture.png");
+    }
+
+    @Override
+    public void render() {
+        Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
+        
+        batch.begin();  // Start rendering
+        batch.draw(texture, 100, 100);  // Draw at position (100, 100)
+        batch.end();    // End rendering
+    }
+
+    @Override
+    public void dispose() {
+        batch.dispose();
+        texture.dispose();
+    }
+```
+Why use a SpriteBatch?
+- Allows drawing multiple textures in a single batch, reducing performance overhead.
+- Should be disposed of after use to avoid memory leaks.
+
+### Stage
+A Stage is a higher-level UI system built on top of SpriteBatch, used for handling UI elements and actors in a scene.   
+`Stage needs to be disposed`
+
+Below are some use cases as to when to use the Stage.
+- When working with UI elements (buttons, labels, text fields).
+- When dealing with multiple objects that need to handle input and animations.
+- When you want to simplify rendering logic instead of manually drawing everything with SpriteBatch.
+
+```java
+Stage stage;
+Skin skin;
+TextButton button;
+
+@Override
+public void create() {
+    stage = new Stage(new ScreenViewport());
+    Gdx.input.setInputProcessor(stage);  // Make the stage handle input
+
+    skin = new Skin(Gdx.files.internal("uiskin.json"));
+    button = new TextButton("Click Me", skin);
+    button.setPosition(200, 150);
+
+    stage.addActor(button);
+}
+
+@Override
+public void render() {
+    Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
+    
+    stage.act(Gdx.graphics.getDeltaTime()); // Update actors
+    stage.draw();  // Render actors
+}
+
+@Override
+public void dispose() {
+    stage.dispose();
+    skin.dispose();
+}
+```
+
+In the above example we want to render a button. We first create a button, after configuring the button we will add it to the Stage via `addActor()`.  
+The button will be rendered on the screen durin the rendering process. With the `draw()` function.
+
+
+### Screens
+Screen is like a separate "page" or "state" in your game. It helps you organize different sections, such as a main menu, gameplay screen, or game over screen. Instead of handling everything in a single class, Screens allow you to separate logic into different classes.
+
+`Screens also need to be disposed`
+
+#### Game class
+The MyGame class will basically manage which Screen is active and needs to be shown and is also responsible for switching between screen    
+The class can also be used some common attributes, which can be shared across screens.
+
+`Every Screen you make needs to have have MyGame as parameter or else you will not be able to switch screens`
+
+```java
+
+public class MyGame extends Game {
+    @Override
+    public void create() {
+        setScreen(new MainScreen(this)); // Start with MainScreen
+    }
+}
+```
+When our game starts the MyGame class will load the MainScreen with the `setScreen` function from the parent class.
+
+#### MainScreen
+```java
+public class MainScreen implements Screen {
+    private final MyGame game;
+    private SpriteBatch batch;
+    private BitmapFont font;
+
+    public MainScreen(MyGame game) {
+        this.game = game;
+    }
+
+    @Override
+    public void show() {
+        batch = new SpriteBatch();
+        font = new BitmapFont();
+    }
+
+    @Override
+    public void render(float delta) {
+        Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
+        
+        batch.begin();
+        font.draw(batch, "Main Screen - Press SPACE to switch", 100, 150);
+        batch.end();
+
+        if (Gdx.input.isKeyJustPressed(com.badlogic.gdx.Input.Keys.SPACE)) {
+            game.setScreen(new SecondScreen(game)); // Switch screen
+        }
+    }
+
+    @Override
+    public void dispose() {
+        batch.dispose();
+        font.dispose();
+    }
+}
+```
+Above is the shortened code of the MainScreen. As we can see the MainScreen receives the `MyGame` as parameter, so that it can be used to switch screens.
+If you want to switch a screen you will just need to call `game.setScreen(new #ScreenName#(game));`. 
+
+#### Second Screen
+
+```java
+public class SecondScreen implements Screen {
+    private final MyGame game;
+    private SpriteBatch batch;
+    private BitmapFont font;
+
+    public SecondScreen(MyGame game) {
+        this.game = game;
+    }
+
+    @Override
+    public void show() {
+        batch = new SpriteBatch();
+        font = new BitmapFont();
+    }
+
+    @Override
+    public void render(float delta) {
+        Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
+        
+        batch.begin();
+        font.draw(batch, "Second Screen - Press BACKSPACE to return", 100, 150);
+        batch.end();
+
+        if (Gdx.input.isKeyJustPressed(com.badlogic.gdx.Input.Keys.BACKSPACE)) {
+            game.setScreen(new MainScreen(game)); // Go back
+        }
+    }
+
+    @Override
+    public void dispose() {
+        batch.dispose();
+        font.dispose();
+    }
+}
+```
+Just a copy of the MainScreen
+
+### Ashley examples
+
+#### Components 
+A **Component** holds data for an entity. It contains **no logic**, only attributes.
+
+```java
+import com.badlogic.ashley.core.Component;
+import com.badlogic.gdx.math.Vector2;
+
+// Position component for storing the entity's position
+public class PositionComponent implements Component {
+    public Vector2 position = new Vector2();
+}
+```
+
+#### Systems
+A **System** processes entities that have specific components. 
+We basically define what the component will do or can do.
+
+```java
+import com.badlogic.ashley.core.*;
+import com.badlogic.ashley.systems.IteratingSystem;
+import com.badlogic.gdx.math.Vector2;
+import com.badlogic.ashley.utils.ImmutableArray;
+
+// System to update the position of all entities with PositionComponent
+public class MovementSystem extends IteratingSystem {
+    
+    public MovementSystem() {
+        super(Family.all(PositionComponent.class).get());
+    }
+
+    @Override
+    protected void processEntity(Entity entity, float deltaTime) {
+        PositionComponent position = ComponentMapper.getFor(PositionComponent.class).get(entity);
+        
+        // Example movement logic (moving to the right)
+        position.position.x += 50 * deltaTime;
+    }
+}
+```
+
+#### The Ashley Engine
+To mangage all the entities and systems we need an **Engine**.
+
+```java
+import com.badlogic.ashley.core.Engine;
+import com.badlogic.ashley.core.Entity;
+
+public class GameWorld {
+    private Engine engine;
+    
+    public GameWorld() {
+        engine = new Engine();
+        
+        // Add systems to the engine
+        engine.addSystem(new MovementSystem());
+    }
+}
+```
+
+## Creating an Entity and adding it to the engine
+Entities are created and components are added to them before adding them to the engine.
+
+```java
+import com.badlogic.ashley.core.Entity;
+
+public void createEntity() {
+    Entity player = new Entity();
+    
+    PositionComponent position = new PositionComponent();
+    position.position.set(100, 100);
+    
+    HealthComponent health = new HealthComponent();
+    
+    player.add(position);
+    player.add(health);
+    
+    engine.addEntity(player);
+}
+```
+In this example we are assigning what kind of components/attributes the entities need. What happens with these attributes is than handled via the systems.
+
+Summary: 
+- Entities are added to the Engine.
+- The system automatically updates all PositionComponent entities.
+
+
+#### A **Family** defines which entities a system processes.
+We might have systems of processes which can be applied to multiple components. 
+We can use a **Family** to group components together.
+
+```java
+Family movingEntities = Family.all(PositionComponent.class).get();
+ImmutableArray<Entity> entities = engine.getEntitiesFor(movingEntities);
+```
+
+#### Summary of key words in ashley
+| Feature | Purpose |
+|---------|---------|
+| **Component** | Holds data (e.g., position, health) |
+| **System** | Processes entities with specific components |
+| **Engine** | Manages entities and systems |
+| **Entity** | Collection of components |
+| **Family** | Defines entity groups for systems to process |
