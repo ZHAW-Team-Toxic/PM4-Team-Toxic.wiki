@@ -216,7 +216,7 @@ map.getLayers().get("0/1/2/3 Or 4"); //0 = bottom layer`
 
 `
 public Cell findTileWithProperty(String propertyKey, String propertyValue) {
-        for (int x = 0; x < layer.getWidth(); x++) {
+         for (int x = 0; x < layer.getWidth(); x++) {
             for (int y = 0; y < layer.getHeight(); y++) {
                 Cell cell = layer.getCell(x, y);
                 if (cell != null && cell.getTile() != null) {
