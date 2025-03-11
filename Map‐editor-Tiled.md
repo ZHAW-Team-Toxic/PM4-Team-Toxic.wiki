@@ -36,11 +36,11 @@ Layers in Tiled can be thought of as stacks of canvases where the tiles are plac
 
 Below is an example setup for tile layers:
 
-1. **bottomLayer**: Contains background tiles like grass, water, desert, etc.
-2. **decorationLayer**: Contains decorative sprites.
-3. **resourceLayer**: Contains resource sprites that act as in-game resources.
-4. **buildingLayer**: Contains buildings that are generated when the map is loaded (static).
-5. **enemyLayer**: Contains enemies that are generated when the map is loaded (static).
+0. **bottomLayer**: Contains background tiles like grass, water, desert, etc.
+1. **decorationLayer**: Contains decorative sprites.
+2. **resourceLayer**: Contains resource sprites that act as in-game resources.
+3. **buildingLayer**: Contains buildings that are generated when the map is loaded (static).
+4. **enemyLayer**: Contains enemies that are generated when the map is loaded (static).
 
 **Important:**
 - Layers are rendered in order starting with layer 0. This means that each layer is drawn on top of the previous one.
