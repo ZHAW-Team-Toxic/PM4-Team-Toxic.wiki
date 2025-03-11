@@ -201,11 +201,9 @@ Here you calculate where the tile is on the map.
 **Calculating the world coordinate**
 Here you calculate based on pixel.
 
-`public int[] getWorldCoordinate(int tileX, int tileY) {
-        int worldX = tileX * tileWidth; //our case 16
-        int worldY = tileY * tileHeight; //our case 16
-        return new int[]{ worldX, worldY };
-    }`
+`int worldX = tileX * tileWidth; //our case 16
+int worldY = tileY * tileHeight; //our case 16
+
 
 ### Searching for a layer
 
@@ -214,21 +212,18 @@ map.getLayers().get("0/1/2/3 Or 4"); //0 = bottom layer`
 
 **Searching for a tile or a tile with property X**
 
-`
-public Cell findTileWithProperty(String propertyKey, String propertyValue) {
-         for (int x = 0; x < layer.getWidth(); x++) {
-            for (int y = 0; y < layer.getHeight(); y++) {
-                Cell cell = layer.getCell(x, y);
-                if (cell != null && cell.getTile() != null) {
-                    MapProperties props = cell.getTile().getProperties();
-                    if (props.containsKey(propertyKey) && props.get(propertyKey, String.class).equals(propertyValue)) {
+`for (int x = 0; x < layer.getWidth(); x++) {
+    for (int y = 0; y < layer.getHeight(); y++) {
+          Cell cell = layer.getCell(x, y);
+          if (cell != null && cell.getTile() != null) {
+              MapProperties props = cell.getTile().getProperties();
+              if (props.containsKey(propertyKey) && props.get(propertyKey, String.class).equals(propertyValue)) {
                         return cell;
-                    }
-                }
             }
         }
-        return null; // No matching tile found
     }
+}
+
 `
 ### Rendering a tile-raster
 
