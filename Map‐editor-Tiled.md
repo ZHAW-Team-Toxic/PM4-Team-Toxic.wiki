@@ -25,6 +25,17 @@ Understanding the following core concepts will help you effectively work with Ti
   - TMX
   - TSX
   -JSON
+- Code-Examples
+  - Loading a Map into Memory
+  - Calculating a tile-coordinate from a mouse input
+    - Calculating the world coordinate
+  - Searching for a layer
+    - Searching for a tile or a tile with property X
+  - Rendering a tile-raster
+  - Placing a sprite onto the screen with coordinate X/Y
+    - Placing the sprite onto the screen aligned with the raster
+
+
 
 ---
 
@@ -44,7 +55,9 @@ Below is an example setup for tile layers:
 
 **Important:**
 - Layers are rendered in order starting with layer 0. This means that each layer is drawn on top of the previous one.
+  - When creating a map you can choode from where the tile should be drawn from (top to right, bottom to right, etc.). This way you can decide in which corner your origin (0,0) should be.
 - When rendering, be cautious about drawing on lower layers (like the bottomLayer) because it is generally not recommended. Instead, manage drawing through the render method to ensure proper layering.
+
 
 **Static vs. Dynamic:**
 - **Static Data:** Only include values (like spawn points, buildable areas, or traversable tiles) that remain constant throughout the game.
@@ -160,3 +173,91 @@ Tiled works with several file formats:
 - **TSX Files:** Name your tileset files clearly, reflecting the content or theme of the spritesheet (e.g., `grassland.tsx`, `buildings.tsx`).
 
 > **To Do:** Further develop naming conventions to include layers, object groups, and tile properties if needed. Consistency in naming will help manage larger projects.
+
+
+## Code-Examples
+
+### Loading a Map into Memory
+`private TiledMap map;
+ map = mapLoader.load("path/to/file.tmx);`
+
+### Calculating a tile-coordinate from a mouse input
+Here you calculate where the tile is on the map.
+`        // Get screen coordinates of the mouse
+        int screenX = Gdx.input.getX();
+        int screenY = Gdx.input.getY();
+
+        // Convert screen coordinates to world coordinates
+        Vector3 worldCoords = new Vector3(screenX, screenY, 0);
+        camera.unproject(worldCoords);
+
+        // Calculate tile coordinates
+        int tileX = (int)(worldCoords.x / tileWidth);
+        int tileY = (int)(worldCoords.y / tileHeight);
+        //result (12, 14) - On the map the tile is x = 12 and Y = 14`
+
+**Calculating the world coordinate**
+Here you calculate based on pixel.
+`public int[] getWorldCoordinate(int tileX, int tileY) {
+        int worldX = tileX * tileWidth; //our case 16
+        int worldY = tileY * tileHeight; //our case 16
+        return new int[]{ worldX, worldY };
+    }`
+
+### Searching for a layer
+
+**Searching for a tile or a tile with property X**
+`map.getLayers().get("yourLayerName"); //or
+map.getLayers().get("0/1/2/3 Or 4"); //0 = bottom layer
+//----------------------------------------------------------
+public Cell findTileWithProperty(String propertyKey, String propertyValue) {
+        for (int x = 0; x < layer.getWidth(); x++) {
+            for (int y = 0; y < layer.getHeight(); y++) {
+                Cell cell = layer.getCell(x, y);
+                if (cell != null && cell.getTile() != null) {
+                    MapProperties props = cell.getTile().getProperties();
+                    if (props.containsKey(propertyKey) && props.get(propertyKey, String.class).equals(propertyValue)) {
+                        return cell;
+                    }
+                }
+            }
+        }
+        return null; // No matching tile found
+    }
+`
+### Rendering a tile-raster
+
+`       private ShapeRenderer shapeRenderer;
+        // Draw the grid overlay (raster)
+        // Set the ShapeRenderer's projection matrix to match the camera
+        shapeRenderer.setProjectionMatrix(camera.combined);
+        shapeRenderer.begin(ShapeRenderer.ShapeType.Line);
+        shapeRenderer.setColor(1, 1, 1, 0.5f); // semi-transparent white
+
+        // For example, if you have a 64x64 tile map:
+        int mapWidthInTiles = 64;
+        int mapHeightInTiles = 64;
+  
+        float tileWidth = 16;
+        float tileHeight = 16;
+
+        // Draw vertical lines
+        for (
+            int x = 0;
+            x <= mapWidthInTiles; x++) {
+            float worldX = x * tileWidth;
+            shapeRenderer.line(worldX, 0, worldX, mapHeightInTiles * tileHeight);
+        }
+
+        // Draw horizontal lines
+        for (
+            int y = 0;
+            y <= mapHeightInTiles; y++) {
+            float worldY = y * tileHeight;
+            shapeRenderer.line(0, worldY, mapWidthInTiles * tileWidth, worldY);
+        }
+        shapeRenderer.end();`
+
+### Placing a sprite onto the screen with coordinate X/Y
+
+**Placing the sprite onto the screen aligned with the raster**
