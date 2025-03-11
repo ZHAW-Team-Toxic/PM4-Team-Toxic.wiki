@@ -178,11 +178,13 @@ Tiled works with several file formats:
 ## Code-Examples
 
 ### Loading a Map into Memory
+
 `private TiledMap map;
  map = mapLoader.load("path/to/file.tmx);`
 
 ### Calculating a tile-coordinate from a mouse input
 Here you calculate where the tile is on the map.
+
 `        // Get screen coordinates of the mouse
         int screenX = Gdx.input.getX();
         int screenY = Gdx.input.getY();
@@ -198,6 +200,7 @@ Here you calculate where the tile is on the map.
 
 **Calculating the world coordinate**
 Here you calculate based on pixel.
+
 `public int[] getWorldCoordinate(int tileX, int tileY) {
         int worldX = tileX * tileWidth; //our case 16
         int worldY = tileY * tileHeight; //our case 16
@@ -206,10 +209,12 @@ Here you calculate based on pixel.
 
 ### Searching for a layer
 
-**Searching for a tile or a tile with property X**
 `map.getLayers().get("yourLayerName"); //or
-map.getLayers().get("0/1/2/3 Or 4"); //0 = bottom layer
-//----------------------------------------------------------
+map.getLayers().get("0/1/2/3 Or 4"); //0 = bottom layer`
+
+**Searching for a tile or a tile with property X**
+
+`
 public Cell findTileWithProperty(String propertyKey, String propertyValue) {
         for (int x = 0; x < layer.getWidth(); x++) {
             for (int y = 0; y < layer.getHeight(); y++) {
