@@ -8,35 +8,32 @@ Tiled is a map editor used to create maps through spritesheets. It functions sim
 
 Understanding the following core concepts will help you effectively work with Tiled:
 
-- **Layers**
-  - Tile Layers
-  - Object Layers
-- **Spritesheets**
-- **Tiles**
-- **Tilesets**
-- **Terrainsets**
-- **Automap**
-- **Properties**
-  - Tile Properties
-  - Tilesheet Properties
-  - Object Properties
-- **Files**
-  - PNG
-  - TMX
-  - TSX
-  -JSON
-- Code-Examples
-  - Loading a Map into Memory
-  - Calculating a tile-coordinate from a mouse input
-    - Calculating the world coordinate
-  - Searching for a layer
-    - Searching for a tile or a tile with property X
-  - Rendering a tile-raster
-  - Placing a sprite onto the screen with coordinate X/Y
-    - Placing the sprite onto the screen aligned with the raster
-
-
-
+1. [Layers](#Layers)
+   * [Tile Layers](#TileLayers)
+   * [Object Layers](#ObjectLayers)
+2. [Spritesheets](#Spritesheets)
+3. [Tiles](#Tiles)
+4. [Tilesets](#Tilesets)
+5. [Terainsets](#Terainsets)
+6. [Automap](#Automap)
+7. [Properties](#Properties)
+   * [Tile Properties](#TileProperties)
+   * [Tilesheet Properties](#TilesheetProperties)
+   * [Objects Properties](#ObjectsProperties)
+8. [Files](#Files)
+   * [PNG](#PNG)
+   * [TMX](#TMX)
+   * [TSX](#TSX)
+   * [JSON](#JSON)
+9. [Code Examples](#Code_Examples)
+   * [Loading a Map into Memory](#LoadingaMapintoMemory)
+   * [Calculating a tile-coordinate from a mouse input](#Calculatingatile-coordinatefromamouseinput)
+     * [Calculating the world coordinate](#Calculatingtheworldcoordinate)
+   * [Searching for a layer](#Searchingforalayer)
+     * [Searching for a tile or a tile with property X](#SearchingforatileoratilewithpropertyX)
+   * [Rendering a tile-raster](#Renderingatile-raster)
+   * [Placing a sprite onto the screen with coordinate X/Y](#PlacingaspriteontothescreenwithcoordinateX/Y)
+     * [Placing the sprite onto the screen aligned with the raster](#Placingthespriteontothescreenalignedwiththeraster)
 ---
 
 ## Layers
