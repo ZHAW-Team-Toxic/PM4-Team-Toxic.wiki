@@ -124,7 +124,6 @@ The Automap feature allows you to define rules for automatically placing tiles o
 > **To Do:** Expand this section with details on how to set up Automap rules, examples of common use cases, and any limitations or tips for effective use.
              Also need to dive deeper on how it works.
 
-
 ---
 
 ## Properties
@@ -166,6 +165,7 @@ Tiled works with several file formats:
 
 ### JSON
 - **Usage:** it's also possible to export the map to JSON.
+
 ---
 
 ## Naming Conventions in Tiled
@@ -179,13 +179,15 @@ Tiled works with several file formats:
 
 ### Loading a Map into Memory
 
-`private TiledMap map;
- map = mapLoader.load("path/to/file.tmx);`
-
+```java
+private TiledMap map;
+map = mapLoader.load("path/to/file.tmx);`
+```
 ### Calculating a tile-coordinate from a mouse input
 Here you calculate where the tile is on the map.
 
-`        // Get screen coordinates of the mouse
+```java
+       // Get screen coordinates of the mouse
         int screenX = Gdx.input.getX();
         int screenY = Gdx.input.getY();
 
@@ -197,22 +199,25 @@ Here you calculate where the tile is on the map.
         int tileX = (int)(worldCoords.x / tileWidth);
         int tileY = (int)(worldCoords.y / tileHeight);
         //result (12, 14) - On the map the tile is x = 12 and Y = 14`
+```
 
 **Calculating the world coordinate**
 Here you calculate based on pixel.
 
-`int worldX = tileX * tileWidth; //our case 16
-int worldY = tileY * tileHeight; //our case 16
-
-
+```java
+        int worldX = tileX * tileWidth; //our case 16
+        int worldY = tileY * tileHeight; //our case 16
+```
 ### Searching for a layer
 
-`map.getLayers().get("yourLayerName"); //or
+```java
+map.getLayers().get("yourLayerName"); //or
 map.getLayers().get("0/1/2/3 Or 4"); //0 = bottom layer`
-
+```
 **Searching for a tile or a tile with property X**
 
-`for (int x = 0; x < layer.getWidth(); x++) {
+```java
+for (int x = 0; x < layer.getWidth(); x++) {
     for (int y = 0; y < layer.getHeight(); y++) {
           Cell cell = layer.getCell(x, y);
           if (cell != null && cell.getTile() != null) {
@@ -224,10 +229,11 @@ map.getLayers().get("0/1/2/3 Or 4"); //0 = bottom layer`
     }
 }
 
-`
+```
 ### Rendering a tile-raster
 
-`       private ShapeRenderer shapeRenderer;
+```java      
+private ShapeRenderer shapeRenderer;
         // Draw the grid overlay (raster)
         // Set the ShapeRenderer's projection matrix to match the camera
         shapeRenderer.setProjectionMatrix(camera.combined);
@@ -257,7 +263,10 @@ map.getLayers().get("0/1/2/3 Or 4"); //0 = bottom layer`
             shapeRenderer.line(0, worldY, mapWidthInTiles * tileWidth, worldY);
         }
         shapeRenderer.end();`
-
+```
 ### Placing a sprite onto the screen with coordinate X/Y
 
 **Placing the sprite onto the screen aligned with the raster**
+```java
+
+```
