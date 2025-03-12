@@ -41,11 +41,11 @@ Understanding the following core concepts will help you effectively work with Ti
 
 ## Layers
 
-Layers in Tiled can be thought of as stacks of canvases where the tiles are placed. The order in which layers are rendered is important since they are drawn from the bottom (layer 0) upward.
+Layers in Tiled can be thought of as stacks of canvases where the tiles are placed. The order in which layers are rendered is important since they are drawn from the bottom (layer 0) upward. [Layers Documentation](https://doc.mapeditor.org/en/stable/manual/layers/)
 
 ### Tile Layers
 
-Below is an example setup for tile layers:
+Below is an example setup for tile layers: 
 
 0. **bottomLayer**: Contains background tiles like grass, water, desert, etc.
 1. **decorationLayer**: Contains decorative sprites.
@@ -75,7 +75,8 @@ Object Layers are used to define interactive elements on the map, such as:
 - NPC paths.
 - Larger regions defining movement areas.
 
-Object Layers are more flexible than setting properties on individual tiles and allow for richer interactions during gameplay.
+Object Layers are more flexible than setting properties on individual tiles and allow for richer interactions during gameplay. 
+[Objects Documentation](https://doc.mapeditor.org/en/stable/manual/objects/)
 
 ---
 
@@ -98,7 +99,7 @@ Tiles are the individual images extracted from a spritesheet. In Tiled, you defi
 
 ## Tilesets
 
-Tilesets are essentially spritesheets that have been imported into Tiled. They allow you to:
+Tilesets are essentially spritesheets that have been imported into Tiled. [Tilesets Documentation](https://doc.mapeditor.org/en/stable/manual/editing-tilesets/) They allow you to:
 - Rearrange or edit tiles.
 - Act as an intermediary between the raw spritesheet and the map.
 - Serve as a “palette” from which you can brush tiles onto your map.
@@ -111,7 +112,7 @@ Tilesets are saved as TSX files.
 
 ## Terrainsets
 
-Terrainsets are collections of tiles that are designed to be placed together to form larger, coherent scenes (e.g., houses, beaches). Instead of manually placing individual tiles, terrainsets let you paint entire terrains with predefined combinations of tiles.
+Terrainsets are collections of tiles that are designed to be placed together to form larger, coherent scenes (e.g., houses, beaches). Instead of manually placing individual tiles, terrainsets let you paint entire terrains with predefined combinations of tiles. [Terrains Documentation](https://doc.mapeditor.org/en/stable/manual/terrain/)
 
 > **To Do:** Provide examples of terrainset usage and best practices for creating cohesive terrain combinations.
 
@@ -119,7 +120,7 @@ Terrainsets are collections of tiles that are designed to be placed together to 
 
 ## Automap
 
-The Automap feature allows you to define rules for automatically placing tiles or replacing certain tiles with others based on specific criteria. This can streamline the process of designing large maps by automating repetitive tasks.
+The Automap feature allows you to define rules for automatically placing tiles or replacing certain tiles with others based on specific criteria. This can streamline the process of designing large maps by automating repetitive tasks. [Automap Documentation](https://doc.mapeditor.org/en/stable/manual/automapping/)
 
 > **To Do:** Expand this section with details on how to set up Automap rules, examples of common use cases, and any limitations or tips for effective use.
              Also need to dive deeper on how it works.
@@ -128,7 +129,7 @@ The Automap feature allows you to define rules for automatically placing tiles o
 
 ## Properties
 
-Properties in Tiled are used to add extra metadata to tiles, tilesets, and objects. This metadata can then be accessed and interpreted by your game’s logic (such as isSpawn, nontraversable, buildable etc.).
+Properties in Tiled are used to add extra metadata to tiles, tilesets, and objects. This metadata can then be accessed and interpreted by your game’s logic (such as isSpawn, nontraversable, buildable etc.). [Properties Documentation](https://doc.mapeditor.org/en/stable/manual/custom-properties/)
 
 ### Tile Properties
 
