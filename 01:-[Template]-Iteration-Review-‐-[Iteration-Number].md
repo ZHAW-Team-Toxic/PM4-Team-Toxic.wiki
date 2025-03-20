@@ -60,7 +60,3 @@
 ---
 
 
-
-# Review Iteration 2
-
-
