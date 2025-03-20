@@ -1,4 +1,4 @@
-# Iteration Review - *[Iteration Number]*
+
 
 **Iteration Goal:**  
 > Brief summary of what the iteration aimed to achieve.
