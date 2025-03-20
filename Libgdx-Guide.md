@@ -1,5 +1,3 @@
-# Frontier WIKI
-
 1. [Libgdx general Concepts](#libgdx-general-concepts)
 2. [Libgdx Demo Example](#libgdx-demo-examples)
 
