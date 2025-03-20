@@ -57,6 +57,4 @@
 - Key takeaways and reflections.
 - Next steps and expectations for the upcoming iteration.
 
----
-
 
