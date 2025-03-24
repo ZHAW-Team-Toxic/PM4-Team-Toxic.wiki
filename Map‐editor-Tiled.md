@@ -288,10 +288,6 @@ The amount of layers may change as further knowledge has been gained. But for no
 
 3. `ResourceLayer:` This layer is for the resources of the map. It should contain trees, rocks, etc. (which are resources)
    - **Concerned Tiles:** Trees, rocks, iron ores / mountains, etc.
-   
-
-5. `EnemyLayer:` This layer is for the enemies of the map. It should contain the enemies, their paths, etc.
-   - **Concerned Tiles:** Enemies
 
 ## Files
 
@@ -305,7 +301,6 @@ The tilesets are the images that contain the tiles. The tilesets should be named
 - `bottomLayerTileset`
 - `decorationLayerTileset`
 - `resourceLayerTileset`
-- `enemyLayerTileset`
 
 If more are needed and for the sake of visibility numbers can be added to the end of the name.
 
