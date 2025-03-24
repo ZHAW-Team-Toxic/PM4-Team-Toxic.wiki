@@ -92,15 +92,92 @@ Diese Beschränkungen sind bewusst gesetzt, um den Fokus auf eine stabile, spiel
 
 ---
 
+
 # 5. Verwendete Prinzipien (Principles)
+
+Die Entwicklung von *Frontier* orientiert sich an bewährten Prinzipien aus Softwarearchitektur, Programmierpraxis und agilem Arbeiten. Ziel ist es, ein wartbares, strukturiertes und nachvollziehbar entwickeltes Produkt zu schaffen.
+
+## Architekturprinzipien
+
+- **Entity-Component-System (ECS)**: Das Spiel verwendet das Ashley-Framework, ein leichtgewichtiges ECS-Modell, das Flexibilität und Trennung von Zuständigkeiten in der Spiellogik ermöglicht. Diese Entscheidung basiert auf den Erfahrungen aus dem vorherigen PM3-Projekt, wo eine klassische objektorientierte Architektur zu hoher Komplexität und Unübersichtlichkeit geführt hat. Die Struktur von Ashley wird im gesamten Projekt strikt durchgezogen.
+- **Modularisierung**: Spiellogik, UI und Rendering sind klar getrennt, um Erweiterbarkeit und Wiederverwendbarkeit zu fördern.
+- **Single Responsibility Principle (SRP)**: Komponenten und Systeme erfüllen jeweils genau eine klar definierte Aufgabe.
+- **TODO**: Besprechung weiterer möglicher Architekturprinzipien mit dem Entwicklungsteam (z. B. Eventsystem, IoC).
+
+## Programmierprinzipien
+
+- **Clean Code**: Der Code wird nach sauberen Stilrichtlinien geschrieben, unterstützt durch automatisierte Formatierung und die Analyse durch **SonarQube**.
+- **Testgetriebene Entwicklung (TDD-Light)**: Wo sinnvoll, werden Unit-Tests geschrieben – insbesondere bei neuen Features durch die jeweiligen Entwickler. Es kommen **JUnit** für Unit-Tests und **Mockito** für Mocking von Eingaben und Umgebungszuständen zum Einsatz.
+- **Dokumentation**: Funktionen und zentrale Mechaniken werden über Kommentare, Markdown-Dateien und ein begleitendes GitHub-Wiki dokumentiert.
+- **TODO**: Detailabsprache zu spezifischen Namenskonventionen und Design-Patterns im Code.
+
+## Entwicklungsprozess
+
+- **Agiles Vorgehen**: Die Entwicklung erfolgt in zweiwöchentlichen Sprints mit regelmässigen Demos. Beim Planen jedes Sprints wird eine kurze Retrospektive zum vorherigen Sprint durchgeführt.
+- **GitHub-Workflow**: Entwicklung erfolgt über Feature-Branches mit Pull Requests und Code Reviews. Als unterstützende Tools werden **Desktop-Git-Clients** verwendet, um eine übersichtliche Versionskontrolle zu gewährleisten.
+- **Kontinuierliche Integration**: GitHub Actions übernimmt Build-Checks und perspektivisch Update-Prüfungen im Spiel selbst.
+- **Aufgabenverwaltung**: Das Team nutzt **GitHub Projects** zur Verwaltung von Tasks, User Stories und Issues. Die Kommunikation erfolgt über **Microsoft Teams**.
+- **Rollenverteilung**: Es besteht eine klare interne Rollenverteilung, wie sie in der Projektskizze dokumentiert ist.
 
 ---
 
 # 6. Architektur (Architecture)
 
+Die Architektur von *Frontier* basiert auf einem modularen Aufbau unter Verwendung eines Entity-Component-System-Modells (ECS) mit dem Ashley-Framework. Das Design orientiert sich an klaren Trennungen zwischen Spiellogik, Daten und Darstellung und folgt den Prinzipien der Wiederverwendbarkeit und Erweiterbarkeit.
+
+**Technologischer Überblick**
+- **Programmiersprache**: Java (OpenJDK 21)
+- **Framework**: libGDX
+- **ECS-Framework**: Ashley
+
+- **Build- und Deployment**: Gradle, GitHub Actions (CI/CD)
+- **Projektstrukturierung**: Modularisiert in UI, Rendering, Logic, ECS-Komponenten
+
+**C4-Architekturmodell (Ausblick)**
+
+Das Team plant, die Architektur entlang des C4-Modells zu dokumentieren:
+
+- **Context Diagram** *(Level 1)*: Zeigt Benutzer, Spiel, Speichersystem, GitHub-Update-System
+![frontier_context_diagram](https://github.com/user-attachments/assets/09e90a3d-eeba-4108-9d06-51f68e48b70c)
+
+- **Container Diagram** *(Level 2)*: Trennung in UI, Game-Loop-Controller, Logiksysteme, Ressourcensystem, ECS-Layer
+![frontier_container_diagram](https://github.com/user-attachments/assets/e4e1877d-edbf-4b57-a2e3-d62a39e60378)
+
+- **Component Diagram** *(Level 3)*: Feinere Aufteilung innerhalb der Container, z. B. EntitySysteme für Türme, Gegner, Ressourcen
+![frontier_ecs_component_diagram](https://github.com/user-attachments/assets/beb3c88d-e97a-4918-8e74-795fa14b0d7b)
+
+- **Code/Classes Diagram** *(Level 4 – optional)*: Nur bei Bedarf, z. B. für komplexe Subsysteme wie das Zeitreise-Feature. 
+
+**Platzhalter**: Ein detailliertes Klassendiagramm für das Zeitreise-Subsystem ist geplant, sobald die Implementierung konkretisiert wurde. Fokus liegt auf dem Speichern und Wiederherstellen von Entity-Zuständen und Spielstatus. TODO: in Zusammenarbeit mit einem Entwickler modellieren.
+
+**TODO**: Die C4-Diagramme werden im weiteren Projektverlauf gemeinsam mit einem Entwickler konkret ausgearbeitet.
+
+**Kernkomponenten**
+- **ECS-Systeme**: Gegnerbewegung, Angriff, Ressourcenproduktion, Bauen, Schaden, Sieg/Verlust
+- **Komponenten**: Position, Lebenspunkte, Bewegung, Angriffsverhalten, Typzuordnung, Ressourcenproduktion
+- **UI**: Minimales HUD, Ressourcenanzeige, Build-Menü, Ready-Knopf
+- **Input-System**: Verarbeitung von Maus und Tastatur zur Platzierung und Steuerung
+- **Save-System (lokal)**: Persistiert Spielfortschritt lokal
+
+**Besonderheiten**
+- **Zeitreise-System**: Speicherung von Spielzuständen (Entity-Zustände, Ressourcen, Karte) zur Wiederholung einer Runde
+- **Kartenaufbau**: Unterstützt manuelle oder prozedural generierte Karten mit Zonenlogik (HQ, Ressourcenzonen, Gegnerzonen)
+- **Balancing-Logik**: Geplant durch mathematische Kurvenfunktion basierend auf Runde/Tag
+
 ---
 
 # 7. Externe Schnittstellen (External Interfaces)
+
+*Frontier* ist als vollständig lokales Einzelspieler-Spiel konzipiert. Externe Schnittstellen beschränken sich deshalb auf ein Minimum:
+
+- **Update-Prüfung via GitHub**: Beim Start des Spiels wird optional über eine einfache Schnittstelle geprüft, ob im GitHub-Repository eine neue Version verfügbar ist. Falls ja, kann diese heruntergeladen und installiert werden. Die Implementierung erfolgt über GitHub Actions und ggf. einen einfachen HTTP-Request auf eine Raw-Datei oder Release-API.
+
+- **Dateibasiertes Speichern und Laden**: Der Spielfortschritt wird lokal auf dem Dateisystem gespeichert. Dies stellt eine einfache externe Schnittstelle zum Betriebssystem dar.
+
+Weitere klassische externe Schnittstellen wie Web-APIs, Multiplayer-Verbindungen, Authentifizierung oder Modding-Interfaces sind bewusst **nicht Teil des Prototyps**. Der Fokus liegt vollständig auf der Spielmechanik und der lokalen Ausführung.
+
+---
+
 # 8. Code
 # 9. Data
 # 10. Infrastructure Architecture
