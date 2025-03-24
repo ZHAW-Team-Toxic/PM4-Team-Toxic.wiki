@@ -48,7 +48,6 @@ Below is an example setup for tile layers:
 1. **decorationLayer**: Contains decorative sprites.
 2. **resourceLayer**: Contains resource sprites that act as in-game resources.
 3. **buildingLayer**: Contains buildings that are generated when the map is loaded (static).
-4. **enemyLayer**: Contains enemies that are generated when the map is loaded (static).
 
 **Important:**
 - Layers are rendered in order starting with layer 0. This means that each layer is drawn on top of the previous one.
