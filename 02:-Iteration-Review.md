@@ -1,7 +1,5 @@
 ## Iteration Goal:
 
-Die Sprint-Retrospektive fand am 22.03.2025 statt.
-
 Ziel dieser ersten Iteration war es, die Projektstruktur aufzusetzen, sich in die verwendeten Technologien (insbesondere libGDX) einzuarbeiten und eine technische Basis zu schaffen, auf der zukünftige Gameplay-Mechaniken aufbauen.
 
 ---
@@ -80,6 +78,6 @@ Ziel dieser ersten Iteration war es, die Projektstruktur aufzusetzen, sich in di
 - Das grösste Problem war ein wachsendes Einzel-Issue, das zu viel Zeit beanspruchte – daraus wird gelernt, künftige Tasks kleinteiliger zu planen.
 - Der Ausblick auf Iteration 2 sieht die Finalisierung des Map-Renderings, erste interaktive Spielmechaniken und UI-Elemente vor.
 
-**Datum der Retrospektive:** 22.03.2025\
+**Datum der Retrospektive:** 20.03.2025
 **Anwesende:** Alle Teammitglieder
 
