@@ -78,6 +78,6 @@ Ziel dieser ersten Iteration war es, die Projektstruktur aufzusetzen, sich in di
 - Das grösste Problem war ein wachsendes Einzel-Issue, das zu viel Zeit beanspruchte – daraus wird gelernt, künftige Tasks kleinteiliger zu planen.
 - Der Ausblick auf Iteration 2 sieht die Finalisierung des Map-Renderings, erste interaktive Spielmechaniken und UI-Elemente vor.
 
-**Datum der Retrospektive:** 20.03.2025
+**Datum der Retrospektive:** 20.03.2025\
 **Anwesende:** Alle Teammitglieder
 
