@@ -169,9 +169,6 @@ Tiled works with several file formats:
 
 - **TSX Files:** Name your tileset files clearly, reflecting the content or theme of the spritesheet (e.g., `grassland.tsx`, `buildings.tsx`).
 
-> **To Do:** Further develop naming conventions to include layers, object groups, and tile properties if needed. Consistency in naming will help manage larger projects.
-
-
 ## Code-Examples
 
 ### Loading a Map into Memory
