@@ -44,7 +44,7 @@ Die folgenden nicht-funktionalen Anforderungen und Qualitätsattribute bilden di
 
 - **Performance**: Das Spiel soll mit mindestens 30 FPS flüssig laufen, auch auf ressourcenschwächeren Systemen. Durch den Einsatz von **libGDX**, **Ashley ECS** und **Atlas-Spritesheets** wird eine effiziente Rendering- und Ressourcenverwaltung sichergestellt.
 
-- **Plattformkompatibilität**: Die Anwendung wird als Desktop-Spiel für **Windows** und **macOS** entwickelt und läuft grundsätzlich auf allen Plattformen, die eine aktuelle Java-Umgebung unterstützen.&#x20;
+- **Plattformkompatibilität**: Die Anwendung wird als Desktop-Spiel für **Windows** entwickelt und läuft grundsätzlich auf allen Plattformen, die eine aktuelle Java-Umgebung unterstützen.&#x20;
 
 - **Benutzerfreundlichkeit**: Die Benutzeroberfläche ist minimalistisch und selbsterklärend. Das Spiel soll ohne Anleitung intuitiv spielbar sein. Ein integriertes Tutorial ist nicht vorgesehen; stattdessen wird eine Anleitung mit Tipps, Lore und Spielführung im begleitenden Game-Booklet bereitgestellt.
 
