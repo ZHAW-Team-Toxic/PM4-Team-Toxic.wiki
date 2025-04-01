@@ -9,27 +9,26 @@
 
 ### 1.1 Completed Issues
 Overview: https://github.com/orgs/ZHAW-Team-Toxic/projects/2/views/7 
-- [x] [#39](../issues/39)
-- [x] [#25](../issues/25)
-- [x] [#66](../issues/66)
-- [x] [#25](../issues/25)
-- [x] [#65](../issues/65)
-- [x] [#61](../issues/61)
-- [x] [#9](../issues/9)
-- [x] [#78](../issues/78)
-- [x] [#63](../issues/63)
-- [x] [#14](../issues/14)
-- [x] [#77](../issues/77)
-- [ ] [#71](../issues/71)
-- [ ] [#67](../issues/67)
-- [ ] [#70](../issues/70)
-- [ ] [#90](../issues/90)
-- [ ] [#73](../issues/73)
-- [ ] [#91](../issues/91)
-- [ ] [#72](../issues/72)
-- [ ] [#68](../issues/68)
-- [ ] [#75](../issues/75)
-- [ ] [#89](../issues/89)
+- [x] [#39](../issues/39) Map rendering with Ashley
+- [x] [#25](../issues/25) Setup Continious Delivery
+- [x] [#66](../issues/66) Create Resource Tracker
+- [x] [#65](../issues/65) Create documentation for Skincomposer
+- [x] [#61](../issues/61) sonarqube disable coverage criteria
+- [x] [#9](../issues/9) Create Start screen
+- [x] [#78](../issues/78) Show \Prepare next time: Retro documentation, what we change in the process.
+- [x] [#63](../issues/63) Basic Enemy and simple behaviour draft (aka Dumb enemy)
+- [x] [#14](../issues/14) Create Pause Menu
+- [x] [#77](../issues/77) Fix test coverage reporting from sonarqube
+- [ ] [#71](../issues/71) Create base UI
+- [ ] [#67](../issues/67) Create Resource Buildings
+- [ ] [#70](../issues/70) Create Resource Buildings
+- [ ] [#90](../issues/90) Animation research
+- [ ] [#73](../issues/73) Change Mouse icon
+- [ ] [#91](../issues/91) Config file, to easily enable and disable debug mode.
+- [ ] [#72](../issues/72) Create Building selection menu
+- [ ] [#68](../issues/68) Implementation of the saving the GameState
+- [ ] [#75](../issues/75) Create funcionallity of buttons
+- [ ] [#89](../issues/89) No Tech Bewertungraster abgabe
 
 Burnup Chart: https://github.com/orgs/ZHAW-Team-Toxic/projects/2/insights/2
 
