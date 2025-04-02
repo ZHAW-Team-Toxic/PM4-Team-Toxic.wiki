@@ -1,0 +1,250 @@
+# 🧩 Projekt Frontier – Definitions-Sheet (Tower Defense)
+
+---
+
+## 📏 1. Technische Raster & Maße
+
+- **Tile-Größe**: 16x16 px – Basiseinheit für alle Strukturen
+- **Enemy-Größe**: Maximal 16x16 px, kleinere Varianten möglich
+- **Gebäudegröße**: Mindestens 2x2 Tiles (32x32 px), bis 4x4 Tiles möglich, aufgebaut aus 16x16 Tiles
+- **Turmgröße (optisch)**: z. B. 20x20 px Sprite auf 2x2, oder 2x1 hoch (z. B. 16x32 px)
+- **Projectile**: ca. 6x6 px
+- **Map-Raster**: variabel (z. B. 64x64 Tiles - 256x256)
+
+---
+
+## 🧍‍♂️ 2. Gegner-Design
+
+**Verhalten & Bewegung**
+- Freie Bewegung (kein Pfadsystem)
+- Zielwahl dynamisch nach Priorität:
+
+**Zielpriorität**
+1. HQ  
+2. Tower  
+3. ResourceBuilding  
+4. Mauer
+
+**Beispiele für Gegnertypen**
+
+| Typ        | HP         | Speed      | Besonderheit         | Größe   |
+|------------|------------|------------|----------------------|---------|
+| Standard   | Mittel     | Mittel     | —                    | 16x16   |
+| Fast       | Niedrig    | Hoch       | Schnell, schwach     | 12x12   |
+| Tank       | Hoch       | Langsam    | Viel HP              | 16x16   |
+| Boss       | Sehr hoch  | Mittel     | Spezialeffekte       | 16x16   |
+
+**Animationen**: WALK_UP, WALK_DOWN, WALK_LEFT, WALK_RIGHT, IDLE, ATTACK, GETTING_HIT, DEATH
+
+---
+
+## 🛡️ 3. Tower-Design
+
+**Geplante Türme (MVP)**
+
+| Name         | Typ        | Schaden | Reichweite | Feuerrate | Spezialeffekt       |
+|--------------|------------|---------|------------|-----------|----------------------|
+| Arrow Tower  | Standard   | Mittel  | Mittel     | Hoch      | —                    |
+| Cannon Tower | Splash     | Hoch    | Gering     | Niedrig   | AoE-Schaden          |
+| Slow Tower   | Debuff     | —       | Hoch       | Mittel    | Verlangsamt Gegner   |
+| Sniper Tower | Long Range | Sehr hoch | Sehr hoch | Sehr niedrig | Boss-Fokus       |
+
+**Verhalten**
+- Keine Zielauswahloption: nächstes Ziel wird automatisch angegriffen
+
+---
+
+## 💰 4. Ressourcen & Wirtschaft
+
+**Ressourcentypen**
+
+| Ressource | Quelle             | Verwendung                |
+|----------|--------------------|---------------------------|
+| Gold     | Gebäude, Start     | Upgrades, Spezialbauten   |
+| Holz     | Sägewerk           | Gebäude, Mauern           |
+| Stein    | Steinbruch         | Mauern, Upgrades          |
+| Eisen    | Eisenmine          | Fortgeschrittene Türme    |
+
+**Wichtig**: Gegner geben **kein** Gold!
+
+**ResourceBuildings**
+- Größe: 2x2 bis 4x4 Tiles
+- Produktion: regelmäßig
+- Platzierung nur auf `resourcelayer`
+
+---
+
+## 🧠 5. Spielerfähigkeiten & Meta
+
+**Zentrale Fähigkeit: Zeitrückspulen**
+- Aktivierbar nur vom HQ
+- Effekt: Versetzt Spielzustand (Gebäude, Ressourcen, Gegner) um einen "Tag" zurück
+- Cooldown: z. B. alle 10 Minuten
+
+Keine weiteren Skills oder Mana-System geplant.
+
+---
+
+## 🗺️ 6. Map- & Levelstruktur
+
+**TMX Layer**
+
+- `bottomlayer`: Logik (walkable, buildable, spawnpoint)
+- `decorationslayer`: Deko
+- `resourcelayer`: Felder für ResourceBuildings (Wood, Stone, Iron)
+
+**Bewegung**
+- Gegner bewegen sich frei zur nächsten Prioritätsstruktur
+- Spieler kann Wege beeinflussen und auch komplett vlockieren
+
+**Sieg / Niederlage**
+- Sieg: HQ überlebt / Ziel erreicht
+- Niederlage: HQ zerstört
+
+---
+
+## 🏗️ 7. Gebäudeanimationen & Effekte
+
+**Zustände**
+- Idle, Damaged, Destroyed, Construction, Upgrading, Producing
+
+**Effekte**
+- Bau: Partikel, Hammergeräusch
+- Upgrade: Energieeffekt
+- Getting damaged: Rot Färbung
+- Zerstörung: Staub, Trümmer
+- Produktion: Ticker, Icons
+
+---
+
+## 🔊 8. Sound & Musiksystem
+
+**Musikphasen**
+- Build-Phase: ruhig, strategisch
+- Attack-Phase: intensiv, rhythmisch
+- Victory/Defeat: kurzer Jingle
+
+**Ambience**
+- Natur-, Wind-, Nacht- oder Stadtgeräusche je nach Karte
+
+**Soundeffekte**
+- Bauen/Entfernen: Hammer, Klick, Abbruch
+- Produktion: Ressourcenklänge
+- HQ-Zeitreset: Rücklauf-Sound
+- Gegner: Schritte, Treffer, Tod
+- Türme: Schüsse, Treffer
+
+
+
+---
+
+## 9. Balancing-System (Platzhalter)
+
+Hier sollen später Werte für Schaden, Produktionsraten, Gegnerstärke usw. definiert werden.
+
+- Tower-DPS, Feuerraten, Reichweiten
+- Ressourcenproduktion pro Sekunde
+- Upgrade-Kosten vs. Nutzen
+- Gegnerstärke pro Welle
+
+---
+
+## 10. Wellenstruktur (Platzhalter)
+
+Struktur und Aufbau der Gegnerwellen.
+
+- Anzahl Wellen pro Karte
+- Gegnerverteilung innerhalb einer Welle
+- Wellenfrequenz & Schwierigkeitsanstieg
+- Bosswellen
+
+---
+
+## 11. Debug & Editor-Funktionen (Platzhalter)
+
+Hilfreiche Tools für Entwicklung und Tests.
+
+- Debug-Hotkeys (z. B. +Gold, Welle überspringen)
+- Sichtbarkeit von Walkable/Buildable/Spawn-Feldern
+- Mapvalidierung im Editor
+
+---
+
+## 12. Sieg- & Niederlagenbedingungen (erweitert, Platzhalter)
+
+Erweiterte Siegbedingungen jenseits von "HQ überlebt".
+
+- Zeitbasierte Missionen
+- Verteidigung von mehreren Punkten
+- Bonus-/Sekundärziele
+
+---
+
+## 13. UI/UX-Spezifikationen (Platzhalter)
+
+Geplante Benutzeroberfläche und visuelle Rückmeldungen.
+
+- HUD-Elemente (Ressourcen, Wellenanzeige, HQ-Zustand)
+- Visuelles Feedback bei Angriff, kritischen Zuständen
+- Tooltip-System, Hotkeys
+
+---
+
+## 14. Speicher- & Ladesystem (Platzhalter)
+
+Mechanik zur Speicherung und Fortsetzung des Spiels.
+
+- Checkpoints
+- Manuelles Speichern / Autosave
+- Rücksprung zu letzter Welle
+
+## 🕒 15. Rundenkonzept
+
+Vorschlag Kevin:
+
+Das Spiel ist **rundenbasiert strukturiert**, in Anlehnung an Spiele wie *Dotage*. Der Spielverlauf gliedert sich in **abwechselnde Phasen**:
+
+### 🧱 1. Bau- & Planungsphase *(Spielereingabe)*  
+- Spieler kann Gebäude **bauen**, **reparieren** oder **entfernen**
+- Benötigte Ressourcen für geplante Aktionen werden **vorgemerkt**
+    - Es werden auch die Resourcen angezeit die in der **Collection Phase** produziert werden
+- Gebäude erscheinen noch nicht sofort – sie befinden sich „im Bau“
+- Der Spieler beendet die Phase mit **„Next Turn“**
+
+### 📦 2. Collection Phase *(automatisch)*  
+- Alle **aktiven Resource-Buildings** generieren ihre Ressourcen
+- Ressourcen werden direkt ins Lager übernommen
+
+### 🏗️ 3. Building Progress Phase *(automatisch)*  
+- Gebäude im Bau schreiten fort oder werden fertiggestellt  
+- Die vorgemerkten **Ressourcen werden abgezogen**
+- Gebäude erscheinen **sofort oder mit Timer** (je nach Gebäudetyp)
+
+### 🔁 → Zyklus beginnt von vorn, bis eine Gegnerwelle eintritt
+
+---
+
+### ⚔️ 4. Gegnerwelle (Angriffsphase)
+- Gegner greifen automatisch an  
+- Spieler kann **nicht eingreifen**, sondern beobachtet die Verteidigung
+    - Ausser mit HQ-Fähigkeit siehe **Punkt 5**
+
+### 🔁 → Zyklus beginnt von ganz vorne **Punkt 1**
+
+---
+
+### ⏳ Wellenindikator
+- UI zeigt an, **wie viele Zyklen** noch bis zur nächsten Welle verbleiben  
+- Spieler kann sich entsprechend vorbereiten (Planung statt Reaktion)
+
+---
+
+### 🗂️ Flussdiagramm zum Rundenkonzept
+
+![Rundenkonzept_Flussdiagramm](https://github.com/user-attachments/assets/a2a8287f-ae25-4f21-8db5-141d3d2c4168)
+
+
+
+
+
+
