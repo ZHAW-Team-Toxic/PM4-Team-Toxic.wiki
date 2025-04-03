@@ -29,6 +29,8 @@ Overview: https://github.com/orgs/ZHAW-Team-Toxic/projects/2/views/7
 - [ ] [#72](../issues/72) Create Building selection menu
 - [ ] [#68](../issues/68) Implementation of the saving the GameState
 - [ ] [#89](../issues/89) No Tech Bewertungraster abgabe
+![image](https://github.com/user-attachments/assets/5b9773e7-07cf-4cfb-b850-1672b1bcc3e3)
+
 
 Test Coverage:
 - https://sonarcloud.io/summary/new_code?id=ZHAW-Team-Toxic_PM4-Team-Toxic&branch=main
