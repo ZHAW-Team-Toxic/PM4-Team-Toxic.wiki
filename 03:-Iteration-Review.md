@@ -30,6 +30,9 @@ Overview: https://github.com/orgs/ZHAW-Team-Toxic/projects/2/views/7
 - [ ] [#68](../issues/68) Implementation of the saving the GameState
 - [ ] [#89](../issues/89) No Tech Bewertungraster abgabe
 
+Test Coverage:
+- https://sonarcloud.io/summary/new_code?id=ZHAW-Team-Toxic_PM4-Team-Toxic&branch=main
+
 Burnup Chart: https://github.com/orgs/ZHAW-Team-Toxic/projects/2/insights/2
 
 Releases:
@@ -39,43 +42,23 @@ Releases:
 
 ---
 
-## 3. What Went Well
+## Mad
+- lot of cross dependencies in  tasks
 
+## Sad
+- quality gates sonar not adjustable
+- to small tasks 
+- pr took to long to review
+- pr status unclear
+- dod unclear at beginning
 
----
-
-## 4. Challenges & Lessons Learned
-
-- **Challenges:**
-  - Describe any issues or blockers encountered.
-  - Technical debt or process hiccups.
-- **Lessons Learned:**
-  - Summarize insights for future iterations.
-  - What could be improved and how.
-
----
-
-## 5. Blockers / Open Issues
-
-- List unresolved issues or risks that need attention.
-- Example:
-  - *Issue 1:* Brief description.
-  - *Issue 2:* Brief description.
-
----
-
-## 7. Feedback & Suggestions
-
-- Collect feedback from team members and stakeholders.
-- Suggestions for process improvements.
-- Additional observations or comments.
-
----
-
-## 8. Retrospective Summary
-
-- Overall summary of the iteration’s performance.
-- Key takeaways and reflections.
-- Next steps and expectations for the upcoming iteration.
+## Glad
+- Programming Yay :smile: 
+- For beginnners small issue were cool :sunglasses: 
+- Test coverage :D
+- first releases
+- labels for PR's
+- base stuff is done
+- good reviews :receipt: 
 
 
