@@ -22,8 +22,8 @@ Overview: https://github.com/orgs/ZHAW-Team-Toxic/projects/2/views/7
 - [x] [#77](../issues/77) Fix test coverage reporting from sonarqube
 - [x] [#67](../issues/67) Create Resource Buildings
 - [x] [#90](../issues/90) Animation research
-- [ ] [#71](../issues/71) Create base UI
-- [ ] [#70](../issues/70) Create Resource UI
+- [x] [#71](../issues/71) Create base UI
+- [ ] [#70](../issues/70) Create Resource UI 
 - [ ] [#73](../issues/73) Change Mouse icon
 - [ ] [#91](../issues/91) Config file, to easily enable and disable debug mode.
 - [ ] [#72](../issues/72) Create Building selection menu
@@ -41,11 +41,6 @@ Releases:
 
 ## 3. What Went Well
 
-- Highlight successful practices, tools, or approaches.
-- Example:
-  - Effective communication during stand-ups.
-  - Smooth collaboration between teams.
-  - Timely delivery of key features.
 
 ---
 
