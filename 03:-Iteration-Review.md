@@ -31,6 +31,7 @@ Overview: https://github.com/orgs/ZHAW-Team-Toxic/projects/2/views/7
 - [ ] [#89](../issues/89) No Tech Bewertungraster abgabe
 
 Burnup Chart: https://github.com/orgs/ZHAW-Team-Toxic/projects/2/insights/2
+
 Releases:
 - https://github.com/ZHAW-Team-Toxic/PM4-Team-Toxic/releases/tag/v0.0.2-alpha
 - https://github.com/ZHAW-Team-Toxic/PM4-Team-Toxic/releases/tag/v0.0.1-alpha
