@@ -183,4 +183,5 @@ Weitere klassische externe Schnittstellen wie Web-APIs, Multiplayer-Verbindungen
 # 10. Infrastructure Architecture
 # 10. Installation (Deployment)
 # 11. Operation und Support
-# 12. Entscheidungs-Logbuch (Decision Log, ADR/MADR)
+# 12. Entscheidungs-Logbuch (Decision Log, ADR/MADR)\
+- Assets can have different tile sizes meaning: 1 or 3 tiles wide
