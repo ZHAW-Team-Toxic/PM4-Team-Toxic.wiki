@@ -1,5 +1,5 @@
 ## Review:
-1. Review Burn Up chart
+
 2. Review Backlog
 3. Review Releases
 4. Demo Newest Release
