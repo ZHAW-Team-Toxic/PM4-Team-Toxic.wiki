@@ -19,22 +19,20 @@ Overview: https://github.com/orgs/ZHAW-Team-Toxic/projects/2/views/7
 - [x] [#63](../issues/63) Basic Enemy and simple behaviour draft (aka Dumb enemy)
 - [x] [#14](../issues/14) Create Pause Menu
 - [x] [#77](../issues/77) Fix test coverage reporting from sonarqube
+- [x] [#67](../issues/67) Create Resource Buildings
+- [x] [#90](../issues/90) Animation research
 - [ ] [#71](../issues/71) Create base UI
-- [ ] [#67](../issues/67) Create Resource Buildings
-- [ ] [#70](../issues/70) Create Resource Buildings
-- [ ] [#90](../issues/90) Animation research
+- [ ] [#70](../issues/70) Create Resource UI
 - [ ] [#73](../issues/73) Change Mouse icon
 - [ ] [#91](../issues/91) Config file, to easily enable and disable debug mode.
 - [ ] [#72](../issues/72) Create Building selection menu
 - [ ] [#68](../issues/68) Implementation of the saving the GameState
-- [ ] [#75](../issues/75) Create funcionallity of buttons
 - [ ] [#89](../issues/89) No Tech Bewertungraster abgabe
 
 Burnup Chart: https://github.com/orgs/ZHAW-Team-Toxic/projects/2/insights/2
-
-
-
-
+Releases:
+- https://github.com/ZHAW-Team-Toxic/PM4-Team-Toxic/releases/tag/v0.0.2-alpha
+- https://github.com/ZHAW-Team-Toxic/PM4-Team-Toxic/releases/tag/v0.0.1-alpha
 
 
 ---
