@@ -6,7 +6,7 @@
 
 - **Tile-Größe**: 16x16 px – Basiseinheit für alle Strukturen
 - **Enemy-Größe**: Maximal 16x16 px, kleinere Varianten möglich
-- **Gebäudegröße**: Mindestens 2x2 Tiles (32x32 px), bis 4x4 Tiles möglich, aufgebaut aus 16x16 Tiles
+- **Gebäudegröße**: Mindestens 2x2 Tiles (32x32 px), bis 5x5 Tiles möglich, aufgebaut aus 16x16 Tiles
 - **Turmgröße (optisch)**: z. B. 20x20 px Sprite auf 2x2, oder 2x1 hoch (z. B. 16x32 px)
 - **Projectile**: ca. 6x6 px
 - **Map-Raster**: variabel (z. B. 64x64 Tiles - 256x256)
@@ -105,15 +105,71 @@ Keine weiteren Skills oder Mana-System geplant.
 
 ## 🏗️ 7. Gebäudeanimationen & Effekte
 
+**Continous Animations:**
+- HQ
+  - 
+- Resource Buildings
+  - Produzieren / Dekoration für Bewegung
+
+- Türme
+  - Idle animation
+
+- Enemies
+  - Movement
+
+**Conditional Animations:**
+
+- Hq
+  - Schaden bekommen
+  - Beschädigt
+  - Zerstört
+
+- Resource Buildings
+  - Schaden bekommen
+  - Beschädigt
+  - Zerstört
+
+- Türme
+  - Angriff
+    - Verschiedene Türme andere Projektile
+  - Schaden bekommen
+  - Beschädigt
+  - Zerstört
+  
+- Enemies
+  - Angriff
+  - Tod
+  - Schaden bekommen
+
+**Round Animations:**
+- HQ Sanduhr
+  - X Runden -> state change
+
+- Resource Buildings
+  - Sammeln von Resourcen
+
+**Activation Animation:**
+- HQ
+  - Time-Reset Fähigkeit
+
+
 **Zustände**
-- Idle, Damaged, Destroyed, Construction, Upgrading, Producing
+Gebäude:
+
+Gegner:
+
 
 **Effekte**
-- Bau: Partikel, Hammergeräusch
-- Upgrade: Energieeffekt
-- Getting damaged: Rot Färbung
+- Bau: Gerüst statisch
+- Upgrade: Pfeil nach oben
+- Schaden bekommen: Leichtes "shaken" + rot werden
+- Beschädigt: Je roter desto mehr schaden
+- Tod Gegner: Animation + Ton
+- Angriff Turm: Projektil fliegt + Ton
+- Angriff Gegner: Nahkampft / Fernkampf + Ton
 - Zerstörung: Staub, Trümmer
 - Produktion: Ticker, Icons
+- Time resett: Grosser Wirbel über Bildschirm
 
 ---
 
