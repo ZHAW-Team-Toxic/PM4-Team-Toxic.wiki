@@ -184,4 +184,50 @@ Weitere klassische externe Schnittstellen wie Web-APIs, Multiplayer-Verbindungen
 # 10. Installation (Deployment)
 # 11. Operation und Support
 # 12. Entscheidungs-Logbuch (Decision Log, ADR/MADR)\
-- Assets can have different tile sizes meaning: 1 or 3 tiles wide
+
+## 12.1 Entscheidungen vor SW 6
+
+### Assets can have different tile sizes meaning: 1 or 3 tiles wide
+
+* Status: accepted   
+* Date: [03-04-2025]
+* Deciders: ganzes Team
+* Technical Story: [Kein Ticket verlinkt]
+
+#### Context and Problem Statement
+
+Bisher unterstützt der Code nur Assets, die genau eine Kachel (Tile) breit sind. Dies limitiert das visuelle und funktionale Design der Spielwelt erheblich. Wir möchten auch grössere Assets ermöglichen, z. B. Gebäude, die drei Kacheln breit sind, um mehr Vielfalt und strategische Tiefe im Gameplay zu schaffen. Daher muss der Code angepasst werden, damit verschiedene Asset-Grössen unterstützt werden.
+
+#### Decision Drivers
+
+* Flexibleres Game Design
+* Bessere visuelle Vielfalt
+* Vorbereitung auf zukünftige Gebäudetypen mit grösseren Abmessungen
+* Reduktion von Workarounds im Level-Design
+
+#### Considered Options
+
+* Status quo beibehalten (nur 1-Kachel-grosse Assets)
+* Unterstützung für mehrere Breiten (z. B. 1 oder 3 Tiles)
+* Dynamische Grössen für Assets vollständig einführen (beliebige Breiten)
+
+#### Decision Outcome
+
+Chosen option: **Unterstützung für mehrere Breiten (z. B. 1 oder 3 Tiles)**, because:
+
+* einfache Erweiterung ohne komplettes Rewriting
+* deckt die aktuellen Anforderungen ab
+* kompatibel mit bestehenden Datenstrukturen bei minimalen Änderungen
+
+#### Pros and Cons of the Options
+
+##### Option 1: Nur 1-Tile-Assets
+
+* Good, because: einfache Implementierung, bestehender Code bleibt unverändert
+* Bad, because: limitiert Designmöglichkeiten, wirkt eintönig
+
+##### Option 2: 1 oder 3 Tiles erlaubt
+
+* Good, because: einfache Umsetzung mit klaren Regeln, gute Balance zwischen Flexibilität und Komplexität
+* Bad, because: manche Spezialfälle könnten zusätzliche Logik erfordern
+
