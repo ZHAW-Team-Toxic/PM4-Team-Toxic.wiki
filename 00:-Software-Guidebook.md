@@ -187,6 +187,28 @@ Weitere klassische externe Schnittstellen wie Web-APIs, Multiplayer-Verbindungen
 
 ## 12.1 Entscheidungen vor SW 6
 
+### Game Engine: LibGDX
+
+* Status: accepted  
+* Date: Vor beginn des semseters
+* Drivers: Sercan Ay, Kevin Sonnek, Oliver Hearn 
+
+#### Context
+
+Für die Entwicklung unseres Spiels musste eine passende Game Engine gewählt werden. Zur Auswahl standen unter anderem Unity, und LibGDX.
+
+#### Decision
+
+Wir haben uns für **LibGDX** entschieden.
+
+#### Consequences
+
+Die Entscheidung fiel zugunsten von LibGDX, da zwei Teammitglieder bereits fundierte Erfahrungen aus dem Modul **PM3** mitbringen. Dadurch profitieren wir von einer flachen Lernkurve, schnelleren Entwicklungsschritten und weniger Einarbeitungszeit. Zudem ist LibGDX leichtgewichtig, Java-basiert und gut geeignet für 2D-Spiele – passend zu unserem Projektumfang.
+
+
+
+
+## 12.2 Entscheidungen vor SW 7
 ### Assets can have different tile sizes meaning: 1 or 3 tiles wide
 
 * Status: accepted   
