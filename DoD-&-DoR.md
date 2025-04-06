@@ -4,7 +4,7 @@ Definition of Done (DoD):
 - [ ] Task is moved to done in kanban bord and issue is closed.
 - [ ] Unit / Integration test were added for the features (if applicable)
 
-Definition of Ready (DoR) Checklist Example:
+Definition of Ready (DoR):
 - [ ] task has a clear and concise short description.
 - [ ] Acceptance criteria are clearly defined.
 - [ ] Implementation steps are defined.
