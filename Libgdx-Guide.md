@@ -563,5 +563,3 @@ ImmutableArray<Entity> entities = engine.getEntitiesFor(movingEntities);
 | **Engine** | Manages entities and systems |
 | **Entity** | Collection of components |
 | **Family** | Defines entity groups for systems to process |
-
-### Others (Audio)
