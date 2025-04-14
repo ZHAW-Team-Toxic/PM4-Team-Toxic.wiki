@@ -6,7 +6,7 @@
 
 - **Tile-Größe**: 16x16 px – Basiseinheit für alle Strukturen
 - **Enemy-Größe**: Maximal 16x16 px, kleinere Varianten möglich
-- **Gebäudegröße**: Mindestens 2x2 Tiles (32x32 px), bis 5x5 Tiles möglich, aufgebaut aus 16x16 Tiles
+- **Gebäudegröße**: Mindestens 2x2 Tiles (32x32 px), bis 6x6 Tiles möglich, aufgebaut aus 16x16 Tiles
 - **Turmgröße (optisch)**: z. B. 20x20 px Sprite auf 2x2, oder 2x1 hoch (z. B. 16x32 px)
 - **Projectile**: ca. 6x6 px
 - **Map-Raster**: variabel (z. B. 64x64 Tiles - 256x256)
