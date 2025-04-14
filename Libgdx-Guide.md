@@ -563,3 +563,59 @@ ImmutableArray<Entity> entities = engine.getEntitiesFor(movingEntities);
 | **Engine** | Manages entities and systems |
 | **Entity** | Collection of components |
 | **Family** | Defines entity groups for systems to process |
+
+
+### others-audio-physics-texture-packing-tile-maps-saving
+
+LibGDX bietet ein eigenes Audiosystem für kurze Soundeffekte (Sound) und längere Musik (Music).
+
+Wir haben ein eigenes System `SoundSystem` erstellt, das mit der Ashley Engine integriert ist.
+
+#### Verzeichnisstruktur
+
+Sounddateien werden im folgenden Verzeichnis gespeichert:
+
+assets/audio/
+- click.wav
+- background.mp3
+
+.wav eignet sich besser für kurze Effekte (z. B. UI-Sounds)  
+.mp3 ist für Musik möglich, aber kann auf mobilen Geräten Probleme machen
+
+#### Nutzung des SoundSystem
+
+Das SoundSystem wird automatisch zur Ashley Engine hinzugefügt (`engine.addSystem(new SoundSystem())`) und startet beim Spielstart eine Hintergrundmusik (looped).
+
+Soundeffekte können überall so ausgelöst werden:
+
+SoundSystem soundSystem = engine.getSystem(SoundSystem.class);  
+if (soundSystem != null) {  
+  soundSystem.playClick();  
+}
+
+Das System kann später erweitert werden für:
+- weitere benannte Sounds (`play("build")`, `play("attack")`)
+- Lautstärkeregelung über UI
+- Musikwechsel bei Screenwechsel
+
+#### Freie Soundquellen
+
+Hier einige verlässliche Quellen für freie Sounds:
+
+- https://pixabay.com/music/search/loop/
+- https://pixabay.com/sound-effects/search/click/
+
+
+Beispiele, die wir aktuell verwenden:
+
+- Library for music: https://pixabay.com/music/search/loop/ -> Name: [Patriotic History - Orchestral Loop](https://pixabay.com/music/main-title-patriotic-history-orchestral-loop-313127/)
+- Library for sound-effect: https://pixabay.com/sound-effects/search/click/ -> Name: [Mouse click](https://pixabay.com/sound-effects/mouse-click-290204/)
+
+#### Testbarkeit
+
+Die SoundSystem-Klasse ist über Unit-Tests abgesichert:
+
+- Registrierung bei der Engine (engine.getSystem(...))
+- Auslösen von `playClick()` mit einem MockSound
+
+Details siehe SoundSystemTest.java im core/test Verzeichnis.
