@@ -68,7 +68,7 @@ Releases:
 - Keep smaller tasks for less experienced team members: At the same time, we’ll continue to define smaller, manageable tasks to support team members who are still building up their coding skills.
 - Reduce cross-dependencies: When breaking down tasks, we’ll aim to minimize cross-dependencies between issues to enable more parallel work and avoid blockers.
 - Keep integrating SonarQube, but accept temporary gaps: We’ll continue working on integrating and adjusting SonarQube to fit our project. However, for now, we’ll accept test coverage below 80% in some areas, especially tests covering UI rendering systems.
-- Defined DoD: Issues will be defined with our definitions of DoR and DoD.
+- Issues will be defined based on our internal definitions of Definition of Ready (DoR) and Definition of Done (DoD).
 
 
 
