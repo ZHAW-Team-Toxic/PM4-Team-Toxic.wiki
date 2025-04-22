@@ -253,3 +253,19 @@ Chosen option: **Unterstützung für mehrere Breiten (z. B. 1 oder 3 Tiles)**,
 * Good, because: einfache Umsetzung mit klaren Regeln, gute Balance zwischen Flexibilität und Komplexität
 * Bad, because: manche Spezialfälle könnten zusätzliche Logik erfordern
 
+
+## 12.3 Entscheidungen TEMP
+
+* Not going for 2x2 or 3x3 walls anymore - now 1x1 (too difficult to implement atm for too little tradeoff, only benefit is the vibe of big structure getting attacked from enemies like fortress walls, also needed to add more sprites for filling holes like 1x2 or 2x3, 1x3)
+
+* using seperate systems for continues and one time animations with a queue
+
+* Keeping the 16x16 pixels style even for multi-tiled buildings
+
+* Multi-tiled resources - same as above (adds little to no more complexity as we already have implemented
+
+* Testing the core systems for easier refactoring and finding of bugs later on
+
+* Round based system, no more progress phase - only building and attacking phase ?
+
+* Map environment for testing purposes 
