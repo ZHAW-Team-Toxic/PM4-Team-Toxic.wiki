@@ -207,7 +207,7 @@ Speicherungen erfolgen lokal auf dem Dateisystem in JSON-Format. Der Speichervor
 | **Gespeicherte Daten** | **Beschreibung** |
 |:--|:--|
 | Gebäude-Status | Typ, Position, Lebenspunkte |
-| Ressourcen | Holz, Stein, Eisen |
+| Ressourcen | Gold, Holz, Stein, Eisen |
 | Tageszyklus | Aktueller Tag, Zeitreise-Status |
 
 Der Ladevorgang beinhaltet den Tag und beginnt an diesem neu in der Phase bevor die Gegnerwelle startet.
@@ -252,9 +252,138 @@ Ziel ist es, Entwicklungs- und Spielfehler während der Tests frühzeitig zu erk
 
 
 # 9. Data
+
+## Datenmodell
+Das Spiel *Frontier* nutzt ein einfaches Datenmodell, um den Spielstand zu speichern. Die wichtigsten gespeicherten Elemente sind:
+
+| **Datenobjekt** | **Beschreibung** |
+|:--|:--|
+| Hauptquartier (HQ) | Position, Lebenspunkte, Aufladezustand Zeitreise |
+| Ressourcengebäude | Typ (Holzfällerei, Steinbruch, Eisenmine), Position, Produktionsstatus |
+| Verteidigungstürme | Typ, Position, Upgrade-Level, Lebenspunkte |
+| Ressourcenbestand | Gold, Holz, Stein, Eisen (Mengenwerte) |
+| Tagesfortschritt | Aktueller Tag, Status Zeitreise verfügbar/nicht verfügbar |
+| Gegnerinformationen (optional) | Falls nötig: aktive Gegnerpositionen, Zustände |
+
+## Speicherort
+- Alle Spielstände werden **lokal** auf dem Client-Rechner gespeichert.
+- Die Speicherung erfolgt im **JSON-Format**.
+- Es gibt keine externe oder cloudbasierte Speicherung.
+
+## Datenverantwortung (Ownership)
+- Die vollständige Verantwortung über die gespeicherten Daten liegt beim Spieler.
+- Keine Server- oder Backend-Synchronisation.
+- Die Anwendung bietet keinen Schutz vor lokalem Datenverlust (z. B. Löschen der Datei).
+
+## Mengengerüst
+- Erwartete (grob geschätzte) Grösse eines Savegames: ca. **10–50 KB**.
+- Optimierung auf minimale Dateigrösse: Nur notwendige Informationen (keine redundanten Daten).
+- Jede Ressource, jedes Gebäude und jede Spielfortschrittsinformation wird effizient serialisiert.
+
+## Archivierungs- und Backup-Strategien
+- Standardmässig ist **nur ein aktiver Spielstand** vorgesehen.
+- Beim Speichern wird der vorhandene Spielstand **überschrieben**.
+- Die Implementierung mehrerer Speicher-Slots oder automatischer Backups könnte in zukünftigen Versionen als Feature ergänzt werden.
+
+## Besonderheiten
+- Das Spiel führt beim Start einen **Update-Check über GitHub** durch.
+- Der Update-Mechanismus beeinflusst nicht die lokalen Spielstände.
+- Spielstände bleiben lokal erhalten, auch wenn eine neue Version installiert wird.
+
+Diese schlanke und robuste Datenhaltung entspricht dem Fokus von *Frontier* auf ein lokal und einfach verwaltetes Spielerlebnis.
+
 # 10. Infrastructure Architecture
+
+## Infrastrukturübersicht
+Das Spiel *Frontier* wird vollständig lokal auf Systemen betrieben.
+
+| **Element** | **Beschreibung** |
+|:--|:--|
+| Zielplattform | Desktop-Computer oder Laptop |
+| Betriebssysteme | OS mit Java-Unterstützung |
+| Java-Umgebung | Entwickelt unter der Javaversion 21 (OpenJDK oder vergleichbare Distribution) |
+| Ausführung | Lokale Installation |
+
+## Hardwareanforderungen
+- Jedes Gerät, das Windows 11 oder eine vergleichbare moderne Umgebung flüssig betreiben kann, genügt.
+- Empfohlene (geschätzte) Mindestanforderungen:
+  - 4–8 GB RAM
+  - 500 MB freier Speicherplatz
+
+## Besonderheiten
+- Keine Server, Cloud-Komponenten oder externe Infrastrukturanforderungen.
+- Keine Redundanz-, Failover- oder Disaster-Recovery-Strategien notwendig.
+- Keine Skalierungsanforderungen, da Einzelspieler-Offlinebetrieb.
+- Alle Ressourcen-Ownerships liegen beim lokalen Nutzer.
+
+---
+
 # 10. Installation (Deployment)
+
+## Installationsübersicht
+Die Installation und das Deployment von *Frontier* erfolgt über GitHub und den eigens entwickelten Launcher.
+
+| **Schritt** | **Beschreibung** |
+|:--|:--|
+| 1. GitHub-Download | Clone oder Download des aktuellen Releases von GitHub |
+| 2. Ausführung des Launchers | Der Launcher prüft automatisch auf neue Versionen via GitHub. |
+| 3. Start des Spiels | Erfolgt über den Launcher, der die lokal gespeicherte oder aktualisierte JAR-Datei startet. |
+
+## Deployment-Details
+- **Update-Prüfung**: Der Launcher führt bei jedem Start eine Prüfung gegen das GitHub-Repository durch.
+- **Download und Aktualisierung**: Falls eine neue Version verfügbar ist, wird diese automatisch heruntergeladen und ersetzt die lokale Version.
+- **Start des Spiels**: Erfolgt manuell über den Launcher.
+- **Rollback**: Keine explizite Rollback-Strategie vorhanden. Bei Problemen muss eine ältere Version manuell neu installiert werden.
+
+## Automatisierungsgrad
+- **Update-Check**: Automatisiert.
+- **Deployment**: Teilautomatisiert (Updates), Spielstart manuell.
+
+## Besonderheiten
+- Die lokalen Spielstände werden bei Updates nicht überschrieben.
+- Keine weitere Konfiguration notwendig: Das Spiel läuft direkt nach dem Update und Start.
+
+Diese einfache Infrastruktur- und Deployment-Strategie unterstützt den Fokus von *Frontier* auf ein unkompliziertes, lokal spielbares Tower-Defense-Erlebnis.
+
+
 # 11. Operation und Support
+
+## Überwachungs- und Support-Funktionen
+Das Spiel *Frontier* setzt einfache Debugging-Mechanismen für den Entwicklungsprozess ein. Diese Funktionen unterstützen die Entwickler, sind aber für Spieler:innen im normalen Betrieb nicht sichtbar.
+
+| **Funktion** | **Beschreibung** |
+|:--|:--|
+| Debug-Logging | Gezielt gesetzte Konsolen-Ausgaben während der Laufzeit zur Unterstützung der Fehleranalyse |
+| Fehlermeldungen | Fehler werden als Konsolen-Ausgaben während des Spiels angezeigt |
+| Laufzeitanalyse | Entwickler können während des Spiels über die Konsole Statusinformationen überprüfen |
+> **Hinweis:** 
+> Die Art und Menge der Debug- und Status-Logs wird von den jeweiligen Entwickler:innen je nach Komplexität und Bedarf des bearbeiteten Issues individuell festgelegt.
+
+
+## Fehler- und Statuslogging
+- Alle Logs sind **volatile**: Sie werden **nicht gespeichert**, sondern existieren nur während der aktuellen Spielsitzung.
+- Unterschiedliche Issues führen zu unterschiedlich detaillierten Log-Ausgaben (je nach Problemkomplexität).
+- Spieler:innen sehen keine Debug-Ausgaben im Spiel selbst.
+
+## Logauswertung und Aufbewahrung
+- Keine strukturierte Speicherung oder Analyse der Logs vorgesehen.
+- Logs dienen ausschliesslich der kurzfristigen Fehlererkennung im Entwicklungsprozess.
+
+## Manuelle Administration
+- Für Spieler:innen sind **keine manuellen Administrationsaufgaben** erforderlich.
+- Savegames werden automatisch verwaltet und benötigen keine Eingriffe.
+
+## Konfigurationsänderungen und Neustart
+- Aktuell gibt es keine Grafikeinstellungen im Spiel.
+- **Soundeinstellungen** (z. B. Lautstärke) können dynamisch während des Spiels angepasst werden, ohne dass ein Neustart erforderlich ist.
+- Sollte in Zukunft eine Konfigurationsänderung für Grafikoptionen implementiert werden, könnte ein Neustart notwendig werden.
+
+## Besonderheiten
+- Das Spiel wurde bewusst so gestaltet, dass **Betrieb und Support minimal** sind.
+- Ziel ist ein reibungsloses Einzelspieler-Erlebnis ohne technische Barrieren oder Verwaltungsaufwand für Endnutzer:innen.
+
+*Frontier* ist damit auf eine einfache Bedienung und wartungsarme Nutzung optimiert.
+
 # 12. Entscheidungs-Logbuch (Decision Log, ADR/MADR)\
 
 ## 12.1 Entscheidungen vor SW 6
