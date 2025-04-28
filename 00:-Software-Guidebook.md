@@ -212,8 +212,6 @@ Speicherungen erfolgen lokal auf dem Dateisystem in JSON-Format. Der Speichervor
 
 Der Ladevorgang beinhaltet den Tag und beginnt an diesem neu in der Phase bevor die Gegnerwelle startet.
 
-Der Ladevorgang stellt die gespeicherte Spielsituation exakt wieder her.
-
 ## Balancing-Mechanik
 Das Balancing erfolgt über eine exponentielle Funktion, die die Schwierigkeit progressiv steigert.
 
