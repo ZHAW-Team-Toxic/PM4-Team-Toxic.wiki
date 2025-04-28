@@ -1,5 +1,4 @@
 
-
 **Iteration Goal:**  
 > Brief summary of what the iteration aimed to achieve.
 
@@ -8,18 +7,18 @@
 ## 1. Achievements
 
 ### 1.1 Completed Issues
-- [ ] [#110](../issues/110)
-- [ ] [#119](../issues/119)
-- [ ] [#75](../issues/75)
-- [ ] [#89](../issues/89)
-- [ ] [#72](../issues/72)
-- [ ] [#70](../issues/70)
-- [ ] [#115](../issues/115)
-- [ ] [#96](../issues/96)
-- [ ] [#91](../issues/91)
-- [ ] [#80](../issues/80)
-- [ ] [#99](../issues/99)
-- [ ] [#120](../issues/120)
+- [x] [#110](../issues/110)
+- [x] [#119](../issues/119)
+- [x] [#75](../issues/75)
+- [x] [#89](../issues/89)
+- [x] [#72](../issues/72)
+- [x] [#70](../issues/70)
+- [x] [#115](../issues/115)
+- [x] [#96](../issues/96)
+- [x] [#91](../issues/91)
+- [x] [#80](../issues/80)
+- [x] [#99](../issues/99)
+- [x] [#120](../issues/120)
 
 ### 1.2 Issue Carryover
 - [ ] [#76](../issues/76)
