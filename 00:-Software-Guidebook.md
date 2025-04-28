@@ -207,7 +207,7 @@ Speicherungen erfolgen lokal auf dem Dateisystem in JSON-Format. Der Speichervor
 | **Gespeicherte Daten** | **Beschreibung** |
 |:--|:--|
 | Gebäude-Status | Typ, Position, Lebenspunkte |
-| Ressourcen | Gold, Holz, Stein, Eisen |
+| Ressourcen | Holz, Stein, Eisen |
 | Tageszyklus | Aktueller Tag, Zeitreise-Status |
 
 Der Ladevorgang beinhaltet den Tag und beginnt an diesem neu in der Phase bevor die Gegnerwelle startet.
