@@ -179,6 +179,45 @@ Weitere klassische externe Schnittstellen wie Web-APIs, Multiplayer-Verbindungen
 ---
 
 # 8. Code
+
+## Aufbau und Grundstruktur
+Das Spiel basiert auf einem modularen Entity-Component-System (ECS) mit dem Ashley-Framework. Die Spiellogik ist in Systems und Components aufgeteilt:
+
+| **Element** | **Beispiele** |
+|:--|:--|
+| Systems | ResourceSystem, DamageSystem, EnemySystem, BuildSystem |
+| Components | PositionComponent, HPComponent, ResourceComponent, EnemyComponent |
+
+Der Game-Loop wird vom zentralen Controller gesteuert, der die Ereignisse in die jeweiligen Systeme verteilt.
+
+## Zeitreise-Mechanik
+Die Zeitreise-Funktionalität speichert zum Ende eines Spieltages den Zustand aller relevanten Entitäten. Beim Aktivieren der Zeitreise wird dieser Zustand wiederhergestellt.
+
+**Gespeicherte Elemente:**
+- Gebäude (Position, Typ, Lebenspunkte)
+- Ressourcenstände
+- Gegnerzustände (optional je nach Implementierung)
+- Spielstatus (aktueller Tag, Fortschritt)
+
+Format: Speicherung erfolgt als JSON-Daten.
+
+## Save/Load-Mechanik
+Speicherungen erfolgen lokal auf dem Dateisystem in JSON-Format. Der Speichervorgang erfasst:
+
+| **Gespeicherte Daten** | **Beschreibung** |
+|:--|:--|
+| Gebäude-Status | Typ, Position, Lebenspunkte |
+| Ressourcen | Gold, Holz, Stein, Eisen |
+| Tageszyklus | Aktueller Tag, Zeitreise-Status |
+| Gegner-Informationen | Optional: aktive Gegner und ihre Zustände |
+
+Der Ladevorgang stellt die gespeicherte Spielsituation exakt wieder her.
+
+## Balancing-Mechanik
+Das Balancing erfolgt über eine exponentielle Funktion, die die Schwierigkeit progressiv steigert.
+
+**Formel:**
+
 # 9. Data
 # 10. Infrastructure Architecture
 # 10. Installation (Deployment)
