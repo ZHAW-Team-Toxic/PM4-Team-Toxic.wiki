@@ -215,12 +215,15 @@ Der Ladevorgang beinhaltet den Tag und beginnt an diesem neu in der Phase bevor 
 ## Balancing-Mechanik
 Das Balancing erfolgt über eine exponentielle Funktion, die die Schwierigkeit progressiv steigert.
 
-**Formel:**
+**Beispiel:**
+Gegneranzahl = Basiswert × 1.2^Runde
+
 
 **Beispiel:**
 - Runde 1: 5 Gegner
 - Runde 5: ca. 11 Gegner
 - Runde 10: ca. 30 Gegner
+
 (Muss noch getestet und klar definiert werden)
 
 Dadurch ergibt sich eine stetige, aber kontrollierbare Zunahme der Herausforderung.
