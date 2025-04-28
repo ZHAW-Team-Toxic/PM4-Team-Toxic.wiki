@@ -209,7 +209,8 @@ Speicherungen erfolgen lokal auf dem Dateisystem in JSON-Format. Der Speichervor
 | Gebäude-Status | Typ, Position, Lebenspunkte |
 | Ressourcen | Gold, Holz, Stein, Eisen |
 | Tageszyklus | Aktueller Tag, Zeitreise-Status |
-| Gegner-Informationen | Optional: aktive Gegner und ihre Zustände |
+
+Der Ladevorgang beinhaltet den Tag und beginnt an diesem neu in der Phase bevor die Gegnerwelle startet.
 
 Der Ladevorgang stellt die gespeicherte Spielsituation exakt wieder her.
 
@@ -217,6 +218,37 @@ Der Ladevorgang stellt die gespeicherte Spielsituation exakt wieder her.
 Das Balancing erfolgt über eine exponentielle Funktion, die die Schwierigkeit progressiv steigert.
 
 **Formel:**
+
+**Beispiel:**
+- Runde 1: 5 Gegner
+- Runde 5: ca. 11 Gegner
+- Runde 10: ca. 30 Gegner
+(Muss noch getestet und klar definiert werden)
+
+Dadurch ergibt sich eine stetige, aber kontrollierbare Zunahme der Herausforderung.
+
+## Testing-Strategie
+Eine strukturierte Teststrategie wird verwendet, bestehend aus Unit-Tests und Integrationstests.
+
+| **Testtyp** | **Ziel** | **Beispiel** |
+|:--|:--|:--|
+| Unit-Tests | Testen isolierter Logik (z. B. Schadenberechnung) | Test eines einzelnen Systems |
+| Integrationstests | Zusammenspiel mehrerer Module (z. B. UI + Logic) | Game-Loop + Stage |
+| Screenshot-Tests | Visuelle Überprüfung von UI/Spielbildschirmen | Nur bei wichtigen UI-Elementen |
+
+Eine detaillierte Test-Decision-Matrix ist im `README.md` des Projekts dokumentiert.
+
+## Logging
+Für Debugging und Fehleranalyse werden einfache Konsolenlogs genutzt:
+
+**Geloggte Informationen:**
+- Statusänderungen bei Ressourcen
+- Platzierung und Schaden von Gebäuden
+- Fortschritt und Ablauf von Gegnerwellen
+- Aktivierung der Zeitreise-Funktion
+
+Ziel ist es, Entwicklungs- und Spielfehler während der Tests frühzeitig zu erkennen.
+
 
 # 9. Data
 # 10. Infrastructure Architecture
