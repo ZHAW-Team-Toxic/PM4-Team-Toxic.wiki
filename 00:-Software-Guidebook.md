@@ -410,63 +410,214 @@ Die Entscheidung fiel zugunsten von LibGDX, da zwei Teammitglieder bereits fundi
 
 
 ## 12.2 Entscheidungen vor SW 7
-### Assets can have different tile sizes meaning: 1 or 3 tiles wide
 
-* Status: accepted   
-* Date: [03-04-2025]
-* Deciders: ganzes Team
-* Technical Story: [Kein Ticket verlinkt]
+### Entscheidung: Assets können unterschiedliche Tile-Größen haben (z. B. 1 oder 3 Tiles breit)
 
-#### Context and Problem Statement
+* Status: accepted  
+* Datum: [03-04-2025]  
+* Entscheidungsträger: gesamtes Team  
+* Technische Story: [Kein Ticket verlinkt]
 
-Bisher unterstützt der Code nur Assets, die genau eine Kachel (Tile) breit sind. Dies limitiert das visuelle und funktionale Design der Spielwelt erheblich. Wir möchten auch grössere Assets ermöglichen, z. B. Gebäude, die drei Kacheln breit sind, um mehr Vielfalt und strategische Tiefe im Gameplay zu schaffen. Daher muss der Code angepasst werden, damit verschiedene Asset-Grössen unterstützt werden.
+#### Kontext und Problemstellung  
+Bisher unterstützt der Code nur Assets, die genau eine Kachel (Tile) breit sind. Dies limitiert das visuelle und funktionale Design der Spielwelt erheblich. Wir möchten auch größere Assets ermöglichen, z. B. Gebäude, die drei Kacheln breit sind, um mehr Vielfalt und strategische Tiefe im Gameplay zu schaffen. Daher muss der Code angepasst werden, damit verschiedene Asset-Größen unterstützt werden.
 
-#### Decision Drivers
+#### Entscheidungsgründe  
+- Flexibleres Game Design  
+- Bessere visuelle Vielfalt  
+- Vorbereitung auf zukünftige Gebäudetypen mit größeren Abmessungen  
+- Reduktion von Workarounds im Level-Design
 
-* Flexibleres Game Design
-* Bessere visuelle Vielfalt
-* Vorbereitung auf zukünftige Gebäudetypen mit grösseren Abmessungen
-* Reduktion von Workarounds im Level-Design
+#### Betrachtete Optionen  
+- Status quo beibehalten (nur 1-Kachel-große Assets)  
+- Unterstützung für mehrere Breiten (z. B. 1 oder 3 Tiles)  
+- Dynamische Größen für Assets vollständig einführen (beliebige Breiten)
 
-#### Considered Options
+#### Ergebnis  
+**Ausgewählte Option: Unterstützung für mehrere Breiten (z. B. 1 oder 3 Tiles)**  
+- einfache Erweiterung ohne komplettes Rewriting  
+- deckt die aktuellen Anforderungen ab  
+- kompatibel mit bestehenden Datenstrukturen bei minimalen Änderungen
 
-* Status quo beibehalten (nur 1-Kachel-grosse Assets)
-* Unterstützung für mehrere Breiten (z. B. 1 oder 3 Tiles)
-* Dynamische Grössen für Assets vollständig einführen (beliebige Breiten)
+#### Vor- und Nachteile der Optionen
 
-#### Decision Outcome
+**Option 1: Nur 1-Tile-Assets**  
++ einfach zu implementieren  
+– limitiert Designmöglichkeiten, wirkt eintönig
 
-Chosen option: **Unterstützung für mehrere Breiten (z. B. 1 oder 3 Tiles)**, because:
+**Option 2: 1 oder 3 Tiles erlaubt**  
++ gute Balance zwischen Flexibilität und Komplexität  
+– Spezialfälle erfordern zusätzliche Logik
 
-* einfache Erweiterung ohne komplettes Rewriting
-* deckt die aktuellen Anforderungen ab
-* kompatibel mit bestehenden Datenstrukturen bei minimalen Änderungen
+---
 
-#### Pros and Cons of the Options
+## 12.3 Entscheidungen vor SW 8
 
-##### Option 1: Nur 1-Tile-Assets
+### Entscheidung: Nur wichtige Punkte im Spiel testen
 
-* Good, because: einfache Implementierung, bestehender Code bleibt unverändert
-* Bad, because: limitiert Designmöglichkeiten, wirkt eintönig
+* Status: accepted  
+* Datum: [05-05-2025]  
+* Entscheidungsträger: Team  
 
-##### Option 2: 1 oder 3 Tiles erlaubt
+#### Kontext  
+Wartbarkeit und spätere Refaktorierbarkeit verbessern.
 
-* Good, because: einfache Umsetzung mit klaren Regeln, gute Balance zwischen Flexibilität und Komplexität
-* Bad, because: manche Spezialfälle könnten zusätzliche Logik erfordern
+#### Entscheidung  
+Nur zentrale Systeme testen, die direkt mit der Engine oder Helferklassen wie dem BuildingPlacer/Remover interagieren.
+
+#### Konsequenzen  
+Einfacheres Debugging und sicherere Änderungen.
+
+---
+
+### Entscheidung: Verwendung einer separaten Test-Map
+
+* Status: accepted  
+* Datum: [05-05-2025]  
+* Entscheidungsträger: kevin Sonnek 
+
+#### Kontext  
+Isolierter Kartenkontext war notwendig für Systemtests.
+
+#### Entscheidung  
+Verwendung einer Mock-Map mit Testengine.
+
+#### Konsequenzen  
+Schnellere und fokussiertere Tests.
+
+---
+
+### Entscheidung: Stil von 16x16 auch für größere Gebäude beibehalten
+
+* Status: accepted  
+* Datum: [05-05-2025]  
+* Entscheidungsträger: Team  
+
+#### Kontext  
+Visuelle Konsistenz und technische Einfachheit.
+
+#### Entscheidung  
+Keine detaillierteren Tiles (z. B. 32x32). Falls nötig, größere Strukturen durch Upscaling von 16x16 mit Nearest-Neighbor erzeugen.
+
+#### Konsequenzen  
+Weniger Sprite-Aufwand, konsistentes visuelles Erscheinungsbild.
+
+---
+
+### Entscheidung: Mehrkachelige Ressourcen zulassen
+
+* Status: accepted  
+* Datum: [05-05-2025]  
+* Entscheidungsträger: Team  
+
+#### Kontext  
+Wird bereits durch Gebäudelogik unterstützt.
+
+#### Entscheidung  
+Ressourcen dürfen auch mehr als eine Kachel belegen (z. B. große Steine).
+
+#### Konsequenzen  
+Mehr Designmöglichkeiten mit minimalem Mehraufwand.
+
+---
+
+## 12.4 Entscheidungen vor SW 9
+
+### Entscheidung: Trennung von kontinuierlichen und einmaligen Animationen
+
+* Status: accepted  
+* Datum: [05-05-2025]  
+* Entscheidungsträger: Kevin Sonnek
+
+#### Kontext  
+Bessere Steuerung z. B. von Angriffen vs. Idle/Weglauf-Animationen.
+
+#### Entscheidung  
+Getrennte Systeme mit gemeinsamer Animations-Queue verwenden.
+
+#### Konsequenzen  
+Animationen einfacher steuer- und kombinierbar.
+
+---
+
+## 12.5 Entscheidungen vor SW 10
+
+### Entscheidung: Wände nur noch 1x1 statt 2x2 oder 3x3
+
+* Status: accepted  
+* Datum: [05-05-2025]  
+* Entscheidungsträger: Kevin Sonnek 
+
+#### Kontext  
+Mehrkachelige Wände erhöhen Komplexität und Sprite-Aufwand.
+
+#### Entscheidung  
+Nur 1x1-Wand-Tiles zulassen.
+
+#### Konsequenzen  
+Vereinfachte Implementierung, Verzicht auf Festungs-Optik.
+
+---
+
+## 12.6 Entscheidungen vor SW 11
+
+### Entscheidung: Verzicht auf Progress-Phase im Rundenverlauf
+
+* Status: draft  
+* Datum: [05-05-2025]  
+* Entscheidungsträger: Team  
+
+#### Kontext  
+Progress-Phase brachte kaum spielerischen Mehrwert.
+
+#### Entscheidung  
+Nur noch Collection- und Angriffsphase, Progress wird vorerst übersprungen.
+
+#### Konsequenzen  
+Vereinfachter Turnablauf, Test der Spieltiefe ohne diese Phase.
+
+---
+
+## 12.7 Entscheidungen vor SW 12
+
+### Entscheidung: Drei standardisierte Gegnertypen
+
+* Status: accepted  
+* Datum: [2025-05-04]  
+* Entscheidungsträger: Thomas Hilberink
+
+#### Kontext  
+Klare, einfache Gegnertypen erleichtern Balancing und Gameplay-Logik.
+
+#### Entscheidung  
+Einführung von drei Grundtypen:
+- **Orc**: Standardgegner  
+- **Goblin**: schneller, schwacher Gegner  
+- **Dämon**: langsamer, starker Tank-Gegner
+
+#### Konsequenzen  
+- Einfacheres Balancing  
+- Klare visuelle Unterscheidbarkeit  
+- Grundlage für spätere Spezialeinheiten
+
+---
+
+### Entscheidung: Gegneranzahl und Typenverteilung per Funktion bestimmen
+
+* Status: accepted  
+* Datum: [2025-05-04]  
+* Entscheidungsträger: Kevin Sonnek
+
+#### Kontext  
+Starre oder lineare Modelle boten zu wenig Skalierbarkeit und Herausforderung.
+
+#### Entscheidung  
+Gegneranzahl wird pro Runde durch Funktion berechnet:  
+`f(x) = a * b^(x * c) + d * sin(x + e) + f 
+Die Gegnertypverteilung erfolgt prozentual anhand definierter Schwellenwerte (z. B. Runde 5, 8, 12).
+
+#### Konsequenzen  
+- Schwierigkeit skaliert automatisch  
+- Mehr Abwechslung mit Fortschritt  
+- Balancing über Funktion und Prozente leicht anpassbar
 
 
-## 12.3 Entscheidungen TEMP
-
-* Not going for 2x2 or 3x3 walls anymore - now 1x1 (too difficult to implement atm for too little tradeoff, only benefit is the vibe of big structure getting attacked from enemies like fortress walls, also needed to add more sprites for filling holes like 1x2 or 2x3, 1x3)
-
-* using seperate systems for continues and one time animations with a queue
-
-* Keeping the 16x16 pixels style even for multi-tiled buildings
-
-* Multi-tiled resources - same as above (adds little to no more complexity as we already have implemented
-
-* Testing the core systems for easier refactoring and finding of bugs later on
-
-* Round based system, no more progress phase - only building and attacking phase ?
-
-* Map environment for testing purposes 
