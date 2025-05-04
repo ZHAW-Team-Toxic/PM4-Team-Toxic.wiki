@@ -29,10 +29,9 @@
 
 | Typ        | HP         | Speed      | Besonderheit         | Größe   |
 |------------|------------|------------|----------------------|---------|
-| Standard   | Mittel     | Mittel     | —                    | 16x16   |
-| Fast       | Niedrig    | Hoch       | Schnell, schwach     | 12x12   |
+| Standard   | Mittel     | Mittel     | Allrounder           | 16x16   |
+| Fast       | Niedrig    | Hoch       | Schnell, schwach     | 16x16   |
 | Tank       | Hoch       | Langsam    | Viel HP              | 16x16   |
-| Boss       | Sehr hoch  | Mittel     | Spezialeffekte       | 16x16   |
 
 **Animationen**: WALK_UP, WALK_DOWN, WALK_LEFT, WALK_RIGHT, IDLE, ATTACK, GETTING_HIT, DEATH
 
@@ -58,12 +57,12 @@
 
 **Ressourcentypen**
 
-| Ressource | Quelle             | Verwendung                |
+| Ressource| Quelle            | Verwendung               |
 |----------|--------------------|---------------------------|
-| Gold     | Gebäude, Start     | Upgrades, Spezialbauten   |
+| Gold     | Gebäude, Start     | Gebäude, Mauern           |
 | Holz     | Sägewerk           | Gebäude, Mauern           |
-| Stein    | Steinbruch         | Mauern, Upgrades          |
-| Eisen    | Eisenmine          | Fortgeschrittene Türme    |
+| Stein    | Steinbruch         | Geäbude, Mauern           |
+| Eisen    | Eisenmine          | Gebäude, Mauern           |
 
 **Wichtig**: Gegner geben **kein** Gold!
 
@@ -81,6 +80,8 @@
 - Effekt: Versetzt Spielzustand (Gebäude, Ressourcen, Gegner) um einen "Tag" zurück
 - Cooldown: z. B. alle 10 Minuten
 
+!Wurde aktuell aus Scope entfernt, da zu viel Aufwand!
+
 Keine weiteren Skills oder Mana-System geplant.
 
 ---
@@ -95,7 +96,7 @@ Keine weiteren Skills oder Mana-System geplant.
 
 **Bewegung**
 - Gegner bewegen sich frei zur nächsten Prioritätsstruktur
-- Spieler kann Wege beeinflussen und auch komplett vlockieren
+- Spieler kann Wege beeinflussen und auch komplett blockieren
 
 **Sieg / Niederlage**
 - Sieg: HQ überlebt / Ziel erreicht
@@ -190,8 +191,6 @@ Gegner:
 - Gegner: Schritte, Treffer, Tod
 - Türme: Schüsse, Treffer
 
-
-
 ---
 
 ## 9. Balancing-System (Platzhalter)
@@ -205,14 +204,24 @@ Hier sollen später Werte für Schaden, Produktionsraten, Gegnerstärke usw. def
 
 ---
 
-## 10. Wellenstruktur (Platzhalter)
+## 10. Wellenstruktur
 
 Struktur und Aufbau der Gegnerwellen.
 
-- Anzahl Wellen pro Karte
-- Gegnerverteilung innerhalb einer Welle
-- Wellenfrequenz & Schwierigkeitsanstieg
-- Bosswellen
+Gegner werden anhand folgender Funktion berechnet:
+`f(x) = a * b^(x * c) + d * sin(x + e) + f` 
+
+a, b, c, d, e, f = Stellschrauben für das Verschieben der Kurve
+
+x = Runden
+y = Gegneranzahl
+
+Die Grundfunktion bedient sich dem exponentiellen Wachstum und der Eigenschaft der Sinus-Funktion damit die Runden nicht einfach nur wachsen, sondern
+es auch Runden gibt die einfacher sind.
+
+Die Verteilung der Gegner wird in bestimmten Phasen eingeteilt. Es wird versucht eine Balance zu finden zwischen
+den Standart-, Tank-, Speedgegner in dem man in bestimmten Abständen die Prozente anpasst.
+
 
 ---
 
@@ -226,13 +235,9 @@ Hilfreiche Tools für Entwicklung und Tests.
 
 ---
 
-## 12. Sieg- & Niederlagenbedingungen (erweitert, Platzhalter)
+## 12. Sieg- & Niederlagenbedingungen
 
-Erweiterte Siegbedingungen jenseits von "HQ überlebt".
-
-- Zeitbasierte Missionen
-- Verteidigung von mehreren Punkten
-- Bonus-/Sekundärziele
+Eine Siegbedingung gibt es nicht. Das Ziel is es so lange wie möglich durchzuhalten.
 
 ---
 
