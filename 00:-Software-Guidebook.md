@@ -149,11 +149,11 @@ Das Team plant, die Architektur entlang des C4-Modells zu dokumentieren:
 
 | **Farbe** | **Bedeutung** |
 |-----------|---------------|
-| Hellblau | Benutzer:innen / Akteure |
+| Hellblau | Benutzer:innen |
 | Hellgrün | Spielfunktionen / Systeme (UI, ECS, Subsysteme) |
-| Orange | Lokale Speichersysteme / Speicher-Container |
+| Orange | Lokale Speichersysteme |
 | Grau | Externe Dienste (z. B. GitHub Update-Check) |
-| Weiss | Haupt-Container / Steuernde Komponenten (z. B. Game-Loop-Controller) |
+| Weiss | Steuernde Komponenten (z. B. Game-Loop-Controller) |
 
 
 **Kernkomponenten**
