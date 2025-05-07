@@ -138,13 +138,14 @@ Die Architektur von *Frontier* basiert auf einem modularen Aufbau unter Verwendu
 Das Team plant, die Architektur entlang des C4-Modells zu dokumentieren:
 
 - **Context Diagram** *(Level 1)*: Zeigt Benutzer, Spiel, Speichersystem, GitHub-Update-System
-![frontier_context_diagram](https://github.com/user-attachments/assets/09e90a3d-eeba-4108-9d06-51f68e48b70c)
+![context_diagram_frontier](https://github.com/user-attachments/assets/04a4b722-84a4-4653-acb7-fdf0b2193411)
 
 - **Container Diagram** *(Level 2)*: Trennung in UI, Game-Loop-Controller, Logiksysteme, Ressourcensystem, ECS-Layer
-![frontier_container_diagram](https://github.com/user-attachments/assets/e4e1877d-edbf-4b57-a2e3-d62a39e60378)
+![container_diagram_frontier_full](https://github.com/user-attachments/assets/660a98bc-8854-436c-89ab-23e99c4c3b5b)
 
 - **Component Diagram** *(Level 3)*: Feinere Aufteilung innerhalb der Container, z. B. EntitySysteme für Türme, Gegner, Ressourcen
-![frontier_ecs_component_diagram](https://github.com/user-attachments/assets/beb3c88d-e97a-4918-8e74-795fa14b0d7b)
+![component_diagram_frontier](https://github.com/user-attachments/assets/891dad4f-b587-446f-998a-2c62e06def84)
+
 
 | **Farbe** | **Bedeutung** |
 |-----------|---------------|
