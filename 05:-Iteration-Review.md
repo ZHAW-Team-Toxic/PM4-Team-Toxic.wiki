@@ -41,5 +41,23 @@ Diese Iteration fiel in die Zeit rund um Ostern sowie die Vorbereitung auf eine 
 
 ### 6. Actions
 
-* **Action 1:** Bei absehbaren "besonderen" Iterationen (z. B. Ferien, Prüfungen) ein kurzes Statement im Project-Board hinterlegen, das den reduzierten Umfang erklärt.
-* **Action 2:** Auch in ruhigen Phasen einen kleinen **Minimalfokus (z. B. 1–2 erreichbare Ziele)** festlegen, um das Projekt nicht vollständig ruhen zu lassen.
+**Action 1: "Sonder-Iteration" klar markieren**
+
+* Was wir tun:
+  Wenn in einer Iteration absehbar ist, dass wir nur wenig Zeit haben (z. B. wegen Ferien oder Prüfungen), schreiben wir direkt zu Beginn der Iteration einen kurzen Hinweis in die Projektbeschreibung (z. B. "Diese Iteration ist reduziert wegen XYZ").
+
+* Warum:
+  Damit alle im Team und auch externe Reviewer später nachvollziehen können, warum in dieser Iteration weniger passiert ist.
+
+---
+
+**Action 2: Kleines Ziel trotz ruhiger Phase definieren**
+
+* Was wir tun
+  Auch wenn wir wenig Kapazität haben, legen wir zu Beginn jeder Iteration mindestens ein kleines Ziel fest (z. B. ein einfaches Issue oder eine Wartungsaufgabe), damit das Projekt nicht komplett stillsteht.
+
+* Warum:
+  So bleibt unser Projekt in Bewegung und wir haben trotzdem einen sichtbaren Fortschritt am Ende der Iteration.
+
+
+**Voraussichtlich wird es nicht wieder zu einer solchen Auszeit kommen. Die nächsten Iterationen sollten geplant werden können.**
