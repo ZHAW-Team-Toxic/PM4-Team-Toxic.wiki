@@ -1,60 +1,45 @@
+## Retrospektive Iteration 4
 
+### 1. Kontext
 
-**Iteration Goal:**  
-> Brief summary of what the iteration aimed to achieve.
-
----
-
-## 1. Achievements
-
-### 1.1 Completed Issues
-- [ ] [#75](../issues/75)
-- [ ] [#74](../issues/74)
+Diese Iteration fiel in die Zeit rund um Ostern sowie die Vorbereitung auf eine Zwischenprüfung. Das Team hat sich entschieden, die Iteration *nicht vollständig formal zu starten*, um die Arbeitsbelastung zu reduzieren und den Fokus auf Studium und Erholung zu legen.
 
 ---
 
-## 3. What Went Well
+### 2. Was wurde erreicht?
 
-- Highlight successful practices, tools, or approaches.
-- Example:
-  - Effective communication during stand-ups.
-  - Smooth collaboration between teams.
-  - Timely delivery of key features.
+* Einige Issues wurden dennoch weiterbearbeitet und es gab Fortschritte, z. B.:
 
----
-
-## 4. Challenges & Lessons Learned
-
-- **Challenges:**
-  - Describe any issues or blockers encountered.
-  - Technical debt or process hiccups.
-- **Lessons Learned:**
-  - Summarize insights for future iterations.
-  - What could be improved and how.
+  * \[#111 – Pathfinding-System für Gegner].
+* Die Grundstruktur der Iteration war angelegt, aber es gab keine offizielle Sprint-Planung oder explizite Iterationsziele.
+* Ansonsten kannte jedes Teammitglied seine Verantwortlichkeiten und hat an diese weitergearbeitet.
 
 ---
 
-## 5. Blockers / Open Issues
+### 3. Was lief gut?
 
-- List unresolved issues or risks that need attention.
-- Example:
-  - *Issue 1:* Brief description.
-  - *Issue 2:* Brief description.
+* Flexible und verständnisvolle Teamkultur: Es war allen klar, dass Studium und Gesundheit Vorrang haben.
+* Gute Absprache untereinander: Wer Zeit hatte, hat eigenständig weitergearbeitet, ohne dass Druck aufgebaut wurde.
 
 ---
 
-## 7. Feedback & Suggestions
+### 4. Herausforderungen
 
-- Collect feedback from team members and stakeholders.
-- Suggestions for process improvements.
-- Additional observations or comments.
+* Durch die lockere Organisation gab es weniger sichtbaren Gesamtfortschritt innerhalb des Sprints.
+* Einzelne Issues zogen sich länger als ursprünglich geplant.
+* Die nächsten Sprints müssen diese Auszeit kompensieren.
 
 ---
 
-## 8. Retrospective Summary
+### 5. Lessons Learned
 
-- Overall summary of the iteration’s performance.
-- Key takeaways and reflections.
-- Next steps and expectations for the upcoming iteration.
+* Solche Phasen sind wichtig und richtig, wenn die äusseren Umstände es erfordern.
+* Für die Zukunft wäre es hilfreich, auch "entschleunigte" Iterationen bewusst zu kennzeichnen (z. B. als Wartungs-/Pufferiteration), um die Erwartungshaltung für alle klar zu halten.
+* Es wäre sinnvoll solche Iterationen nicht spontan zu planen, sondern vorausschauend mit einzubinden, damit die Arbeit nicht im Nachhinein kompensiert werden muss, sondern auf eine solche Auszeit hingearbeitet werden kann.
 
+---
 
+### 6. Actions
+
+* **Action 1:** Bei absehbaren "besonderen" Iterationen (z. B. Ferien, Prüfungen) ein kurzes Statement im Project-Board hinterlegen, das den reduzierten Umfang erklärt.
+* **Action 2:** Auch in ruhigen Phasen einen kleinen **Minimalfokus (z. B. 1–2 erreichbare Ziele)** festlegen, um das Projekt nicht vollständig ruhen zu lassen.
