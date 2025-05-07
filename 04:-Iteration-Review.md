@@ -69,20 +69,12 @@ Moving forward, we will focus on faster PR handling and aligning the development
 Action 1: Einführung von festen PR-Verantwortlichen mit Antwortgarantie
 * Beschreibung:
   Zwei Teammitglieder übernehmen explizit die Verantwortung für Pull-Request-Reviews (PR-Verantwortliche). Diese verpflichten sich, innerhalb von 24 Stunden auf jeden neuen PR zu reagieren (z. B. durch einen Review-Kommentar oder Merge). Das Ziel ist es, dass kein PR länger als 48 Stunden unbearbeitet bleibt.
+* Ziel: Schnellere Review-Zyklen und kontinuierliche Integration von Code ohne Verzögerungen.
+* Erfolgskriterium: Alle PRs erhalten innerhalb von 24 Stunden eine erste Rückmeldung und werden innerhalb von 48 Stunden bearbeitet oder gemerged.
 
-    Ziel:
-    Schnellere Review-Zyklen und kontinuierliche Integration von Code ohne Verzögerungen.
 
-    Erfolgskriterium:
-    Alle PRs erhalten innerhalb von 24 Stunden eine erste Rückmeldung und werden innerhalb von 48 Stunden bearbeitet oder gemerged.
+Action 2: Optimierung der Issue-Aufteilung zur Reduktion von Abhängigkeiten
 
-✅ Action 2: Optimierung der Issue-Aufteilung zur Reduktion von Abhängigkeiten
-
-    Beschreibung:
-    Bei der Sprintplanung wird darauf geachtet, Issues so zu schneiden und aufzuteilen, dass sie möglichst unabhängig voneinander bearbeitet werden können. Komplexere Tasks werden in kleinere, isolierte Teil-Issues aufgeteilt, um Blockaden zu vermeiden.
-
-    Ziel:
-    Höhere Parallelisierbarkeit der Arbeit und Vermeidung von Verzögerungen durch abhängige Issues.
-
-    Erfolgskriterium:
-    Während der Iteration treten keine Blockaden mehr auf, die durch interne Issue-Abhängigkeiten verursacht werden.
+* Beschreibung: Bei der Sprintplanung wird darauf geachtet, Issues so zu schneiden und aufzuteilen, dass sie möglichst unabhängig voneinander bearbeitet werden können. Komplexere Tasks werden in kleinere, isolierte Teil-Issues aufgeteilt, um Blockaden zu vermeiden.
+* Ziel: Höhere Parallelisierbarkeit der Arbeit und Vermeidung von Verzögerungen durch abhängige Issues.
+* Erfolgskriterium: Während der Iteration treten keine Blockaden mehr auf, die durch interne Issue-Abhängigkeiten verursacht werden.
