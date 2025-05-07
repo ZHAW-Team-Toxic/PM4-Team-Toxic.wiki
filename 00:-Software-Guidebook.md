@@ -146,11 +146,14 @@ Das Team plant, die Architektur entlang des C4-Modells zu dokumentieren:
 - **Component Diagram** *(Level 3)*: Feinere Aufteilung innerhalb der Container, z. B. EntitySysteme für Türme, Gegner, Ressourcen
 ![frontier_ecs_component_diagram](https://github.com/user-attachments/assets/beb3c88d-e97a-4918-8e74-795fa14b0d7b)
 
-- **Code/Classes Diagram** *(Level 4 – optional)*: Nur bei Bedarf, z. B. für komplexe Subsysteme wie das Zeitreise-Feature. 
+| **Farbe**                | **Bedeutung**                                                          |
+|--------------------------|---------------------------------------------------------------------------|
+| ![#ADD8E6](https://via.placeholder.com/15/ADD8E6/000000?text=+) Hellblau   | Benutzer:innen / Akteure                                         |
+| ![#90EE90](https://via.placeholder.com/15/90EE90/000000?text=+) Hellgrün   | Spielfunktionen / Systeme (UI, ECS, Subsysteme)                  |
+| ![#FFA500](https://via.placeholder.com/15/FFA500/000000?text=+) Orange    | Lokale Speichersysteme / Speicher-Container                      |
+| ![#D3D3D3](https://via.placeholder.com/15/D3D3D3/000000?text=+) Grau      | Externe Dienste (z. B. GitHub Update-Check)                      |
+| Weiß                      | Haupt-Container / Steuernde Komponenten (z. B. Game-Loop-Controller)    |
 
-**Platzhalter**: Ein detailliertes Klassendiagramm für das Zeitreise-Subsystem ist geplant, sobald die Implementierung konkretisiert wurde. Fokus liegt auf dem Speichern und Wiederherstellen von Entity-Zuständen und Spielstatus. TODO: in Zusammenarbeit mit einem Entwickler modellieren.
-
-**TODO**: Die C4-Diagramme werden im weiteren Projektverlauf gemeinsam mit einem Entwickler konkret ausgearbeitet.
 
 **Kernkomponenten**
 - **ECS-Systeme**: Gegnerbewegung, Angriff, Ressourcenproduktion, Bauen, Schaden, Sieg/Verlust
