@@ -158,6 +158,9 @@ Zeigt die interne Aufteilung des ECS-Containers aus Level 2 in seine Subsysteme 
 | Grau | Externe Dienste (z. B. GitHub Update-Check) |
 | Weiss | Steuernde Komponenten (z. B. Game-Loop-Controller) |
 
+**Hinweis zu Level 4 (Code / Klassenebene):**  
+Das C4-Modell sieht optional ein Level 4 vor, das die Klassenstruktur einzelner Komponenten im Detail zeigt.  
+In Frontier wurde auf ein detailliertes Klassendiagramm bewusst verzichtet, da der Prototyp keinen stabilisierten Code-Fokus auf Subsystem-Design hat. Die bestehende Architektur erlaubt jedoch eine spätere Erweiterung auf Level 4 bei Bedarf.
 
 **Kernkomponenten**
 - **ECS-Systeme**: Gegnerbewegung, Angriff, Ressourcenproduktion, Bauen, Schaden, Sieg/Verlust
