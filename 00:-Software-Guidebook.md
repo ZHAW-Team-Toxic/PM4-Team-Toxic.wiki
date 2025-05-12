@@ -394,9 +394,105 @@ Das Spiel *Frontier* setzt einfache Debugging-Mechanismen für den Entwicklungsp
 
 *Frontier* ist damit auf eine einfache Bedienung und wartungsarme Nutzung optimiert.
 
-# 12. Entscheidungs-Logbuch (Decision Log, ADR/MADR)\
+# 12. Entscheidungs-Logbuch (Decision Log, ADR/MADR)
 
-## 12.1 Entscheidungen vor SW 6
+---
+
+## 12.1 Entscheidungen im Frühstadium
+
+In dieser Phase wurden grundlegende Weichenstellungen getroffen, die den Projektverlauf stark beeinflusst haben. Die folgenden Entscheidungen wurden vor Beginn der eigentlichen Implementierung getroffen (meist in SW 1–2):
+
+---
+
+### Entscheidung: Verwendung von Ashley ECS statt objektorientierter Architektur
+
+* **Status:** accepted
+* **Datum:** Projektstart
+* **Entscheidungsträger:** Manuel Strenge, Thomas Hilberink
+
+#### Kontext
+
+Im PM3-Projekt hatte ein Manuel Strenge und Thomas Hilberink bereits ein vergleichbares Spiel mit klassisch objektorientierter Struktur umgesetzt. Dabei führten komplexe Vererbungsstrukturen und enge Kopplung zu schlechter Wartbarkeit, steigendem Aufwand und mangelhafter Erweiterbarkeit.
+
+#### Entscheidung
+
+Frühzeitig wurde beschlossen, das Ashley Entity-Component-System zu verwenden, um Spielzustände flexibel und lose gekoppelt modellieren zu können.
+
+#### Begründung
+
+* Klare Trennung von Daten (Komponenten) und Verhalten (Systeme)
+* Vereinfachtes Testen und Debugging
+* Bessere Wartbarkeit und Erweiterbarkeit durch Modularisierung
+* Erfahrung mit Ashley war im Team bereits vorhanden
+
+#### Konsequenzen
+
+* Sämtliche Spielmechaniken wurden auf Ashley-Komponenten und -Systeme ausgelegt
+* Architektur musste initial vollständig auf ECS-Prinzipien abgestimmt werden
+* Gute Grundlage für spätere Funktionserweiterungen (z. B. Zeitreise, KI, Ressourcen)
+
+---
+
+### Entscheidung: Continuous Delivery über GitHub und lokalen Launcher
+
+* **Status:** accepted
+* **Datum:** frühe Konzeptionsphase (SW 1–2)
+* **Entscheidungsträger:** Entwicklerteam, basierend auf Dozentenempfehlung
+
+#### Kontext
+
+Im Rahmen des Moduls wurde empfohlen, das Spiel mit einem Continuous-Delivery-Ansatz auszustatten. Aufgrund des Projektumfangs und der geringen Infrastrukturanforderungen war klar, dass kein externer Buildserver oder CI/CD-System mit eigenem Hosting zum Einsatz kommen sollte.
+
+#### Entscheidung
+
+Stattdessen wurde ein eigener Launcher entwickelt, der beim Spielstart prüft, ob eine neue Version auf GitHub verfügbar ist. Falls vorhanden, wird diese heruntergeladen und lokal ersetzt.
+
+#### Begründung
+
+* Keine Notwendigkeit für zentrale Server oder Datenbanken
+* Niedriger Integrationsaufwand
+* Nutzung bestehender Tools (GitHub Releases, GitHub Actions)
+* Einfaches Handling für Entwickler\:innen und Tester\:innen
+
+#### Konsequenzen
+
+* Nutzer benötigen nur den Launcher – dieser erledigt Update-Check und Start
+* Lokale Spielstände bleiben erhalten
+* Kein komplexes Deployment oder Rollback notwendig
+* Lösung erfüllt die modulare Anforderung nach Continuous Delivery
+
+---
+
+### Entscheidung: Verzicht auf Ingame-Tutorial zugunsten eines Game-Booklets
+
+* **Status:** accepted
+* **Datum:** frühe Konzeptionsphase (SW 1–2)
+* **Entscheidungsträger:** Manuel Strenge
+
+#### Kontext
+
+Das PM4-Modul schreibt ein separates NoTech-Produkt vor. Im Rahmen der Konzeptentwicklung entstand die Idee, ein Game-Booklet zu gestalten, das sowohl zur Lore als auch zur Einführung ins Spiel dient. Gleichzeitig hätte ein interaktives Tutorial im Spiel Entwicklungsressourcen gebunden, die an anderer Stelle (Gameplay-Loop, UI, Zeitreise) sinnvoller eingesetzt wurden.
+
+#### Entscheidung
+
+Das Ingame-Tutorial wurde komplett weggelassen. Stattdessen wurden Tipps, Einführungen und Lore-Elemente ins Game-Booklet integriert, das dem Spiel beigelegt wird.
+
+#### Begründung
+
+* Vereinbarkeit mit NoTech-Anforderung
+* Reduktion des UI- und Implementierungsaufwands
+* Spieler\:innen sollen das Spiel auf eigene Weise entdecken können
+* Narrative und Einführung lassen sich im Booklet ansprechender und vollständiger abbilden
+
+#### Konsequenzen
+
+* Kein Tutorial im Spiel selbst vorhanden
+* Game-Booklet dient als kombinierte Spielanleitung und Lore-Einstieg
+* Spieler\:innen erhalten alle relevanten Informationen über das Booklet
+
+---
+
+## 12.2 Entscheidungen vor SW 6
 
 ### Game Engine: LibGDX
 
@@ -416,10 +512,39 @@ Wir haben uns für **LibGDX** entschieden.
 
 Die Entscheidung fiel zugunsten von LibGDX, da zwei Teammitglieder bereits fundierte Erfahrungen aus dem Modul **PM3** mitbringen. Dadurch profitieren wir von einer flachen Lernkurve, schnelleren Entwicklungsschritten und weniger Einarbeitungszeit. Zudem ist LibGDX leichtgewichtig, Java-basiert und gut geeignet für 2D-Spiele – passend zu unserem Projektumfang.
 
+---
 
+### Entscheidung: Logging via System.out zur Unterstützung der Entwicklung
 
+* **Status:** accepted
+* **Datum:** [27-03-2025]
+* **Entscheidungsträger:** Kevin Sonnek
 
-## 12.2 Entscheidungen vor SW 7
+#### Kontext
+
+Während der Implementierung komplexerer UI- und Systeminteraktionen zeigte sich, dass eine einfache und direkte Methode zur Laufzeitbeobachtung und Fehlersuche notwendig war.
+
+#### Entscheidung
+
+Es wurde beschlossen, gezielte Konsolen-Ausgaben (`System.out.println`) zu verwenden, um den Zustand von Systemen, Ressourcen und Interaktionen während der Entwicklung transparent zu machen.
+
+#### Begründung
+
+* Niedriger Implementierungsaufwand
+* Plattformunabhängig und direkt sichtbar
+* Ermöglicht schnelles Debugging ohne externe Tools
+* Entwicklerspezifisch konfigurierbar je nach Komplexität des Features
+
+#### Konsequenzen
+
+* Logging ist rein temporär und wird nicht persistiert
+* Unterschiedlicher Detailgrad je nach Feature oder Problemstellung
+* Spieler\:innen erhalten keine Debug-Ausgaben
+* Unterstützt Fehlersuche im Rahmen lokaler Tests
+
+---
+
+## 12.3 Entscheidungen vor SW 7
 
 ### Entscheidung: Assets können unterschiedliche Tile-Größen haben (z. B. 1 oder 3 Tiles breit)
 
@@ -460,7 +585,7 @@ Bisher unterstützt der Code nur Assets, die genau eine Kachel (Tile) breit sind
 
 ---
 
-## 12.3 Entscheidungen vor SW 8
+## 12.4 Entscheidungen vor SW 8
 
 ### Entscheidung: Nur wichtige Punkte im Spiel testen
 
@@ -530,7 +655,7 @@ Mehr Designmöglichkeiten mit minimalem Mehraufwand.
 
 ---
 
-## 12.4 Entscheidungen vor SW 9
+## 12.5 Entscheidungen vor SW 9
 
 ### Entscheidung: Trennung von kontinuierlichen und einmaligen Animationen
 
@@ -549,7 +674,7 @@ Animationen einfacher steuer- und kombinierbar.
 
 ---
 
-## 12.5 Entscheidungen vor SW 10
+## 12.6 Entscheidungen vor SW 10
 
 ### Entscheidung: Wände nur noch 1x1 statt 2x2 oder 3x3
 
@@ -568,7 +693,7 @@ Vereinfachte Implementierung, Verzicht auf Festungs-Optik.
 
 ---
 
-## 12.6 Entscheidungen vor SW 11
+## 12.7 Entscheidungen vor SW 11
 
 ### Entscheidung: Verzicht auf Progress-Phase im Rundenverlauf
 
@@ -587,7 +712,7 @@ Vereinfachter Turnablauf, Test der Spieltiefe ohne diese Phase.
 
 ---
 
-## 12.7 Entscheidungen vor SW 12
+## 12.8 Entscheidungen vor SW 12
 
 ### Entscheidung: Drei standardisierte Gegnertypen
 
