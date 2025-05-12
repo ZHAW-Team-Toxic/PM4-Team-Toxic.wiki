@@ -353,8 +353,20 @@ Die Installation und das Deployment von *Frontier* erfolgt über GitHub und den 
 - Die lokalen Spielstände werden bei Updates nicht überschrieben.
 - Keine weitere Konfiguration notwendig: Das Spiel läuft direkt nach dem Update und Start.
 
+## Reflexion & Aufsetzbarkeit
+
+Das Projekt *Frontier* lässt sich unkompliziert aufsetzen. Nach dem Klonen des Repositories genügt ein einziger Befehl (`./gradlew desktop:run`), um das Spiel im Desktop-Modus zu starten. Dank des Gradle-Wrappers ist keine separate Installation von Abhängigkeiten erforderlich, diese werden automatisch aufgelöst.
+
+Die Anleitung im Repository ist aktuell (Stand: Mai 2025) und wurde im Verlauf des Projekts durch alle Teammitglieder erfolgreich angewendet. Kleinere Stolpersteine bestehen in folgenden Bereichen:
+
+- **Java-Version**: Es muss explizit JDK 21 installiert sein.
+- **Asset-Zugriff**: Bei falscher IDE-Konfiguration (z. B. falscher Arbeitsordner) lädt das Spiel zwar, zeigt aber keine Inhalte.
+- **IDE-spezifische Setups**: In manchen Entwicklungsumgebungen muss das `desktop`-Modul manuell als Startkonfiguration gesetzt werden.
+- **Audio-Probleme unter Linux**: Einige Systeme benötigen zusätzliche Bibliotheken zur Soundausgabe.
+
 Diese einfache Infrastruktur- und Deployment-Strategie unterstützt den Fokus von *Frontier* auf ein unkompliziertes, lokal spielbares Tower-Defense-Erlebnis.
 
+---
 
 # 11. Operation und Support
 
