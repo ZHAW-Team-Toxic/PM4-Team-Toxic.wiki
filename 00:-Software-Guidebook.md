@@ -492,6 +492,36 @@ Das Ingame-Tutorial wurde komplett weggelassen. Stattdessen wurden Tipps, Einfü
 
 ---
 
+### Entscheidung: Verzicht auf Multiplayer-Modus
+
+* **Status:** accepted
+* **Datum:** frühe Konzeptionsphase (SW 2–3)
+* **Entscheidungsträger:** Manuel Strenge
+
+#### Kontext
+
+In der frühen Konzeptionsphase stand die Frage im Raum, ob *Frontier* auch im Multiplayer spielbar sein soll. Verschiedene Tower-Defense-Vorbilder wurden diskutiert. Die meisten erfolgreichen Spiele des Genres setzen konsequent auf Einzelspieler-Erfahrung. Zudem hätte ein Mehrspielermodus erhebliche Auswirkungen auf die Systemarchitektur und die Umsetzbarkeit im Rahmen von PM4 gehabt.
+
+#### Entscheidung
+
+Das Spiel wird ausschliesslich als Einzelspieler-Erlebnis konzipiert. Die gesamte Spielmechanik, Architektur und UI wird auf diese Nutzung ausgelegt.
+
+#### Begründung
+
+* Multiplayer widerspricht dem klassischen Flow von Tower-Defense-Spielen
+* Technischer Aufwand für Netzwerk, Synchronisierung und Testing wäre zu hoch
+* Fokus auf stabile Gameplay-Loop mit Ressourcen- und Zeitreise-Mechanik
+* Einzelspieler erlaubt mehr Kontrolle über Spielfluss und Balancing
+
+#### Konsequenzen
+
+* Keine Netzwerk- oder Serverarchitektur notwendig
+* Keine Parallelisierung oder Client-Server-Struktur
+* UI und Spiellogik wurden vollständig auf Einzelspielererlebnis abgestimmt
+* Entlastung des Teams bei Testing, Architektur und Kommunikation
+
+---
+
 ## 12.2 Entscheidungen vor SW 6
 
 ### Game Engine: LibGDX
