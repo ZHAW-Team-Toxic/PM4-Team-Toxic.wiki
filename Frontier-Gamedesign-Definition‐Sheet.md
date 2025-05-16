@@ -44,9 +44,9 @@
 | Name         | Typ        | Schaden | Reichweite | Feuerrate | Spezialeffekt       |
 |--------------|------------|---------|------------|-----------|----------------------|
 | Arrow Tower  | Standard   | Mittel  | Mittel     | Hoch      | —                    |
-| Cannon Tower | Splash     | Hoch    | Gering     | Niedrig   | AoE-Schaden          |
-| Slow Tower   | Debuff     | —       | Hoch       | Mittel    | Verlangsamt Gegner   |
-| Sniper Tower | Long Range | Sehr hoch | Sehr hoch | Sehr niedrig | Boss-Fokus       |
+| Cannon Tower | Splash     | Hoch    | Gering     | Niedrig   | AoE-Schaden          | dropped out of scope
+| Slow Tower   | Debuff     | —       | Hoch       | Mittel    | Verlangsamt Gegner   | dropped out of scope
+| Sniper Tower | Long Range | Sehr hoch | Sehr hoch | Sehr niedrig | Boss-Fokus       | dropped out of scope
 
 **Verhalten**
 - Keine Zielauswahloption: nächstes Ziel wird automatisch angegriffen
@@ -59,7 +59,7 @@
 
 | Ressource| Quelle            | Verwendung               |
 |----------|--------------------|---------------------------|
-| Gold     | Gebäude, Start     | Gebäude, Mauern           |
+| Gold     | Gebäude, Start     | Gebäude, Mauern           | dropped out of scope
 | Holz     | Sägewerk           | Gebäude, Mauern           |
 | Stein    | Steinbruch         | Geäbude, Mauern           |
 | Eisen    | Eisenmine          | Gebäude, Mauern           |
@@ -181,8 +181,10 @@ Gegner:
 - Attack-Phase: intensiv, rhythmisch
 - Victory/Defeat: kurzer Jingle
 
+Aktuell ein Main-Theme.
+
 **Ambience**
-- Natur-, Wind-, Nacht- oder Stadtgeräusche je nach Karte
+- Natur-, Wind-, Nacht- oder Stadtgeräusche je nach Karte dropped out of scope
 
 **Soundeffekte**
 - Bauen/Entfernen: Hammer, Klick, Abbruch
@@ -190,6 +192,8 @@ Gegner:
 - HQ-Zeitreset: Rücklauf-Sound
 - Gegner: Schritte, Treffer, Tod
 - Türme: Schüsse, Treffer
+
+dropped out of scope
 
 ---
 
@@ -225,7 +229,7 @@ den Standart-, Tank-, Speedgegner in dem man in bestimmten Abständen die Prozen
 
 ---
 
-## 11. Debug & Editor-Funktionen (Platzhalter)
+## 11. Debug & Editor-Funktionen
 
 Hilfreiche Tools für Entwicklung und Tests.
 
@@ -251,13 +255,12 @@ Geplante Benutzeroberfläche und visuelle Rückmeldungen.
 
 ---
 
-## 14. Speicher- & Ladesystem (Platzhalter)
+## 14. Speicher- & Ladesystem
 
 Mechanik zur Speicherung und Fortsetzung des Spiels.
 
-- Checkpoints
 - Manuelles Speichern / Autosave
-- Rücksprung zu letzter Welle
+- Rücksprung zu letzter Welle dropped out of scope
 
 ## 🕒 15. Rundenkonzept
 
