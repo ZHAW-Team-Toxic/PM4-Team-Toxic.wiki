@@ -146,7 +146,8 @@ Zeigt, wie das Spielsystem "Frontier" mit externen Akteuren und Services (Spiele
 - **Container Diagram (Level 2 – Container View):**  
 Zeigt die internen Hauptcontainer von *Frontier*, wie UI, Game-Loop und Ressourcensystem, und deren Zusammenspiel.
 
-![C4 - Level 2](https://github.com/user-attachments/assets/d4861f4f-ad70-410b-a67d-2baa2dbfd119)
+![C4 - Level 2](https://github.com/user-attachments/assets/d16b3f4b-5c77-4955-bb18-82dd098b5f00)
+Die gestrichelte Linie stellt im Diagramm den Lesezugriff vom System ins Spiel dar, während die durchgezogene Linie eine Systeminteraktion ist.
 
 - **Component Diagram (Level 3 – Component View):**  
 Zeigt die interne Aufteilung des ECS-Containers aus Level 2 in seine Subsysteme (z. B. TowerSystem, DamageSystem).
