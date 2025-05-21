@@ -139,7 +139,8 @@ Das Team plant, die Architektur entlang des C4-Modells zu dokumentieren:
 
 - **Context Diagram (Level 1 – System Context):**  
 Zeigt, wie das Spielsystem "Frontier" mit externen Akteuren und Services (Spieler:in, GitHub) interagiert.
-![C4 - LEvel 1](https://github.com/user-attachments/assets/4e857287-1645-4b7d-a143-f3997cf774ff)
+
+![C4 - Level 1](https://github.com/user-attachments/assets/26e6fb67-6c41-49fa-b07d-d42c38351e75)
 
 
 - **Container Diagram (Level 2 – Container View):**  
