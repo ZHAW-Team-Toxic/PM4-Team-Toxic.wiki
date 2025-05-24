@@ -139,13 +139,15 @@ Das Team plant, die Architektur entlang des C4-Modells zu dokumentieren:
 
 - **Context Diagram (Level 1 – System Context):**  
 Zeigt, wie das Spielsystem "Frontier" mit externen Akteuren und Services (Spieler:in, GitHub) interagiert.
-
 ![C4 - Level 1 drawio](https://github.com/user-attachments/assets/570526aa-9624-4890-a000-57df44a87fb7)
+
+Dieses Diagramm zeigt die übergeordneten Systeme und Akteure, mit denen Frontier interagiert. Der Spieler startet das Spiel über einen separaten Game Launcher, welcher vor Spielbeginn GitHub auf neue Versionen prüft. Das eigentliche Spiel wird dann lokal ausgeführt. Entwickler veröffentlichen neue Builds ebenfalls über GitHub. Das Diagramm grenzt Frontier klar von Update-Mechanismen und externen Diensten ab.
 
 - **Container Diagram (Level 2 – Container View):**  
 Zeigt die internen Hauptcontainer von *Frontier*, wie UI, Game-Loop und Ressourcensystem, und deren Zusammenspiel.
-
 ![C4 - Level 2 drawio](https://github.com/user-attachments/assets/e1511d30-c9b1-41ea-a7c0-15264e8e372f)
+
+Die Container-Ansicht zeigt die interne Struktur des Frontier-Systems. Sie umfasst den Desktop-Client (die Spielanwendung selbst) und das lokale Dateisystem zur Speicherung von Spielständen im JSON-Format. Der Launcher ist als separates System dargestellt. Der Frontier Desktop Client ist modular aufgebaut: Spiellogik und Speichersysteme sind klar getrennt. GitHub dient ausschliesslich als Quelle für Updates. Die Containeransicht bildet damit die grobe technologische Gliederung des Spiels ab.
 
 Die gestrichelte Linie stellt im Diagramm einen Lesezugriff durch das System dar, während die durchgezogene Linie eine aktive Systeminteraktion oder Schreibvorgang beschreibt.
 
@@ -153,29 +155,23 @@ Die gestrichelte Linie stellt im Diagramm einen Lesezugriff durch das System dar
 Zeigt die interne Aufteilung des ECS-Containers aus Level 2 in seine Subsysteme (z. B. TowerSystem, DamageSystem).
 ![C4 - Level 3 drawio](https://github.com/user-attachments/assets/2073180d-94aa-45e2-9c70-d9d520c4b811)
 
-
-
-| **Farbe** | **Bedeutung** |
-|-----------|---------------|
-| Hellblau | Benutzer:innen |
-| Hellgrün | Spielfunktionen / Systeme (UI, ECS, Subsysteme) |
-| Orange | Lokale Speichersysteme |
-| Grau | Externe Dienste (z. B. GitHub Update-Check) |
-| Weiss | Steuernde Komponenten (z. B. Game-Loop-Controller) |
+Das Komponentendiagramm fokussiert sich auf die innere Struktur des Frontier Desktop Clients. Es zeigt, wie Subsysteme wie UI, Eingabe, ECS, Speichermanagement, Audio, Konfiguration, Asset-Verwaltung und Rendering zusammenarbeiten. Dabei folgt das Spiel einem Entity-Component-System-Ansatz (Ashley), bei dem Logik in Systems und Daten in Components gekapselt sind. Die Trennung zwischen Asset Manager (Ressourcen) und Render System (Darstellung) sorgt für klare Verantwortung und gute Erweiterbarkeit. Die Komponenten sind lose gekoppelt und ermöglichen eine modulare Weiterentwicklung des Prototyps.
 
 **Hinweis zu Level 4 (Code/Klassenebene):**  
 Das C4-Modell sieht optional ein Level 4 vor, das die Klassenstruktur einzelner Komponenten im Detail zeigt.  
 In Frontier wurde auf ein detailliertes Klassendiagramm bewusst verzichtet, da der Prototyp keinen stabilisierten Code-Fokus auf Subsystem-Design hat. Die bestehende Architektur erlaubt jedoch eine spätere Erweiterung auf Level 4 bei Bedarf.
 
 **Kernkomponenten**
-- **ECS-Systeme**: Gegnerbewegung, Angriff, Ressourcenproduktion, Bauen, Schaden, Sieg/Verlust
-- **Komponenten**: Position, Lebenspunkte, Bewegung, Angriffsverhalten, Typzuordnung, Ressourcenproduktion
-- **UI**: Minimales HUD, Ressourcenanzeige, Build-Menü, Ready-Knopf
-- **Input-System**: Verarbeitung von Maus und Tastatur zur Platzierung und Steuerung
-- **Save-System (lokal)**: Persistiert Spielfortschritt lokal
+- ECS-Systeme: Gegnerbewegung, Angriff, Ressourcenproduktion, Bauen, Schaden, Sieg/Verlust
+- Komponenten: Position, Lebenspunkte, Bewegung, Angriffsverhalten, Typzuordnung, Ressourcenproduktion
+- UI: Minimales HUD, Ressourcenanzeige, Build-Menü, Ready-Knopf, basierend auf Scene2D
+- Input-System: Verarbeitung von Maus und Tastatur zur Platzierung und Steuerung
+- Save-System (lokal): Persistiert Spielfortschritt lokal über JSON-Dateien
+- Asset Manager: Lädt und verwaltet Texturen, Fonts und andere Ressourcen beim Spielstart
+- Render System: Zeichnet Entities auf dem Bildschirm basierend auf Komponenten und Assets
+
 
 **Besonderheiten**
-- **Zeitreise-System**: Speicherung von Spielzuständen (Entity-Zustände, Ressourcen, Karte) zur Wiederholung einer Runde
 - **Kartenaufbau**: Unterstützt manuelle oder prozedural generierte Karten mit Zonenlogik (HQ, Ressourcenzonen, Gegnerzonen)
 - **Balancing-Logik**: Geplant durch mathematische Kurvenfunktion basierend auf Runde/Tag
 
