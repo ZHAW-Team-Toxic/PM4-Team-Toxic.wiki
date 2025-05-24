@@ -140,13 +140,13 @@ Das Team plant, die Architektur entlang des C4-Modells zu dokumentieren:
 - **Context Diagram (Level 1 – System Context):**  
 Zeigt, wie das Spielsystem "Frontier" mit externen Akteuren und Services (Spieler:in, GitHub) interagiert.
 
-![C4 - Level 1](https://github.com/user-attachments/assets/26e6fb67-6c41-49fa-b07d-d42c38351e75)
-
+![C4 - Level 1 drawio](https://github.com/user-attachments/assets/570526aa-9624-4890-a000-57df44a87fb7)
 
 - **Container Diagram (Level 2 – Container View):**  
 Zeigt die internen Hauptcontainer von *Frontier*, wie UI, Game-Loop und Ressourcensystem, und deren Zusammenspiel.
 
-![C4 - Level 2](https://github.com/user-attachments/assets/d16b3f4b-5c77-4955-bb18-82dd098b5f00)
+![C4 - Level 2 drawio](https://github.com/user-attachments/assets/f0c88364-7a46-4d4f-8bdd-dfd6463076e4)
+
 Die gestrichelte Linie stellt im Diagramm einen Lesezugriff durch das System dar, während die durchgezogene Linie eine aktive Systeminteraktion oder Schreibvorgang beschreibt.
 
 - **Component Diagram (Level 3 – Component View):**  
