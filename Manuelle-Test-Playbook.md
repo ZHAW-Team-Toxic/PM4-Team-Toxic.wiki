@@ -22,6 +22,32 @@
 
 ### 1. Spielstart & Hauptmenü
 
+**T-00**: *Spiel wird korrekt initialisiert*
+
+* Ziel: Alle assets wurde korrekt geladen
+* Erwartet:
+  1. HQist vorhanden
+  2. Startressource sind vorhanden
+    1. Holz: 15 + 2
+    2. Stein: 15 + 2
+    3. Eisen: 15 + 2
+  3. Terrain ist geladen
+    1. Grass
+    2. Wasser
+    3. Wald
+    4. Stein
+    5. Eisen
+    6. Gelbes Grass
+  4. UI ist korrekt dargestellt
+    1. Rechts oben: Ressourcen
+    2. Rechts unten: Knöpfe
+      1. Zahnrad -> Pausenmenü
+      2. Feuer -> Nächste Runde
+      3. Spitzhacke -> Baumenü
+      4. Kaputte Spitzhacke -> Abbrissmenü
+
+* Status: \[  ]
+
 **T-11**: *Spiel startet korrekt*
 
 * Ziel: Keine Fehler beim Start
@@ -35,126 +61,117 @@
 
 **T-12**: *Menübuttons reagieren korrekt*
 
-* Ziel: UI ist funktionsfähig
+* Ziel: UI ist funktionsfähig/Speicher- und Ladefunktion
 * Schritte:
 
   1. Klicke auf "Start"
-  2. Klicke auf "Load"
-  3. Klicke auf "Exit"
-* Erwartet: Start/Load öffnet Map, Exit beendet Spiel
-* TODO: Load öffnet gespeicherte Spiele oder das zuletzt gespeicherte Spiel
+  2. Baue einen Turm
+  3. Speichere den Spielstand
+  4. Klicke auf "Exit"
+  5. Starte das Spiel erneut
+  6. Klicke auf "Load"
+
+* Erwartet: "Start"/"Load" öffnet Map und lädt gesamtes Terrain korrekt, "Speichern" erstellt einen Spielzustand, "Exit" beendet Spiel
 * Status: \[  ]
 
 ---
 
-### 2. Karte & Baugrenzen
+### 2. Gegnerverhalten & Kampf
 
-**T-20**: *Map ist geladen und Kacheln korrekt dargestellt*
+**T-20**: *Start einer Gegnerwelle per Knopf*
 
-* Ziel: Alle Terrain-Typen sind sichtbar
-* Erwartet: Gras, Wald, Stein, Eisen, Wasser sind sichtbar
+* Erwartet: Gegner erscheinen auf gelben Feldern
 * Status: \[  ]
 
-**T-21**: *Baugrenzen werden visuell angezeigt*
+**T-21**: *Gegner laufen auf HQ zu und greifen an*
+
+* Ziel: Pfadfindung aktiv, HQ verliert HP
+* Status: \[  ]
+
+**T-22**: *Türme greifen automatisch Gegner an*
+
+* Erwartet: Gegner verlieren HP und sterben
+* Status: \[  ]
+
+**T-23 (negativ)**: *Gegner spawn in zu hoher Anzahl führt zu FPS-Einbruch*
+
+* Ziel: Bug dokumentieren
+* Alternatives Ziel: Mathematische Formel anpassen
+* Status: \[  ]
+
+**T-24 (negativ)**: *Erste Welle ist nicht zu gross*
+
+* Ziel: Ein Turm kann erste Welle (wenn sinnvoll platziert) abwehren
+* Status: \[  ]
+
+---
+
+Zwischenschritt: Spiel springt automatisch zum nächsten Tag
+* Status: \[  ]
+
+---
+
+### 3. Karte & Baugrenzen
+
+**T-30**: *Baugrenzen werden angezeigt*
 
 * Ziel: Kein Bau auf Wald, Stein, Eisen, Wasser
 * Schritte:
 
   1. Öffne Baumenü
-  2. Bewege Maus über verbotene Tiles
-* Erwartet: Gebäude erscheint rot / nicht platzierbar
+  2. Bewege Maus über verbotene Tiles und versuche zu bauen
+* Erwartet: Popup Benachrichtigung / nicht platzierbar
 * Status: \[  ]
 
 ---
 
-### 3. Ressourcenmanagement
+### 4. Ressourcenmanagement
 
-**T-30**: *Startressourcen vorhanden (Gold, Holz, Stein, Eisen)*
-
-* Erwartet: Werte sichtbar rechts oben, alle > 0
-* Status: \[  ]
-
-**T-31**: *Gebäude produzieren Ressourcen nach Überleben des Tages*
+**T-40**: *Gebäude produzieren Ressourcen nach Überleben des Tages*
 
 * Schritte:
 
-  1. Baue 1x Holzgebäude auf Waldrand
-  2. Starte Tag, überlebe
-* Erwartet: Holz-Zuwachs gemäss Anzeige
-* Wiederhole für Stein und Eisen
+  1. Baue 1x Ressourcengebäude an Ressourcenrand
+  2. Ressource wird rechts oben angezeigt
+
+* Erwartet: Holz: 3 + *3-7*
+* Wiederhole für Stein
+* Erwartet: Stein 13 + *3-7
+* Wiederhole für Eisen
+* Erwartet Eisen 13 + *3-7*
+* Status: \[  ]
+
+* Gehe in die nächste Kampfphase -> Alle Additionen der Ressourcen sollten korrekt ausgerechnet worden sein
 * Status: \[  ]
 
 ---
 
-### 4. Bau & Abbau
+### 5. Bau & Abbau
 
-**T-40**: *Gebäude lassen sich platzieren (gültige Felder)*
+**T-50**: *Gebäude lassen sich abreissen (mit UI-Klick)*
 
-* Ziel: Platzierung um Ressourcenfeld möglich
-* Erwartet: Kein Fehler, Gebäude erscheint sichtbar
-* TODO: Spieler erhält Feedback
-* Gebäude nimmt Aufgabe wahr
+* Schritte:
+  1. Lösche Eisen Gebäude
 
-  * Resourcengebäude -> Spieler erhält die richtige Resource
-  * Turm -> Schiesst auf Gegner (reichweite und Schussart des Turms beachten)
-  * Mauer -> Blockiert Gegnerbewegung&#x20;
-* Status: \[  ]
-
-**T-41**: *Gebäude lassen sich abreissen (mit UI-Klick)*
-
-* Erwartet: Gebäude verschwindet, Feld wird wieder frei
-* Status: \[  ]
-
-**T-42 (negativ)**: *Platzierung auf verbotenen Feldern blockiert*
-
-* Erwartet: Kein Gebäude entsteht, kein Ressourcenabzug
-* TODO: Spieler erhält Feedback
-* Status: \[  ]
-
----
-
-### 5. Gegnerverhalten & Kampf
-
-**T-50**: *Start einer Gegnerwelle per Knopf*
-
-* Erwartet: Gegner erscheinen auf gelben Feldern
-* Status: \[  ]
-
-**T-51**: *Gegner laufen auf HQ zu und greifen an*
-
-* Ziel: Pfadfindung aktiv, HQ verliert HP
-* Status: \[  ]
-
-**T-52**: *Türme greifen automatisch Gegner an*
-
-* Erwartet: Gegner verlieren HP, evtl. sterben
-* Beachte verhalten aus T-40
-* Status: \[  ]
-
-**T-53 (negativ)**: *Gegner spawn in zu hoher Anzahl führt zu FPS-Einbruch*
-
-* Ziel: Bug dokumentieren
-* Alternatives Ziel: Mathematische Formel anpassen
+* Erwartet: Gebäude verschwindet, Feld wird wieder frei, Ressourcen werden korrekt angezeigt -> Eisen wieder nur bei *x + 2*
 * Status: \[  ]
 
 ---
 
 ### 6. Tagesverlauf & Fortschritt
 
-**T-60**: *Nach Überleben eines Tages startet neuer Tag*
+**T-60**: *Gegnerzahl steigt mit Formel (siehe Entschluss vom 04.05., siehe Ergebnis T-53)*
 
-* Erwartet: Neue Ressourcen, neue Welle
-* Status: \[  ]
+* Schritte:
+  1. Lösche alle Gebäude, ausser HQ
+  2. Starte nächste Tag
 
-**T-61**: *Gegnerzahl steigt mit Formel (siehe Entschluss vom 04.05., siehe Ergebnis T-53)*
-
-* Erwartet: Spürbar mehr Gegner pro Runde
+* Erwartet: Spürbar mehr Gegner in dieser Runde
 * Status: \[  ]
 
 **T-62**: *Spiel endet bei HQ-Zerstörung (Game Over)*
 
-* Erwartet: Spiel kehrt zum Titelbildschirm zurück
-* TODO: "Defeat"-Bildschirm bei Niederlage vor dem zurückkehren zum Titelbildschirm
+* Erwartet: "Deafeat" Bildschirm wird angezeigt, Spiel kehrt zum Titelbildschirm zurück
 * Status: \[  ]
 
 ---
@@ -170,12 +187,7 @@
 
 * Status: \[  ]
 
-**T-72**: *Ressourcenanzeige zeigt auch zu erwartenden Zuwachs*
-
-* Erwartet: z. B. Holz: 10 (+2)
-* Status: \[  ]
-
-**T-73 (negativ)**: *Kein Feedback bei fehlenden Ressourcen für Bau*
+**T-72 (negativ)**: *Feedback bei fehlenden Ressourcen für Bau*
 
 * Ziel: Später visuelles Signal einbauen, siehe T-42
 * Status: \[  ]
@@ -185,11 +197,10 @@
 ### 8. Offene Punkte / Bugs
 
 **B-01**: Gegner manuell spawnbar – führt zu FPS-Einbruch
-**B-02**: HQ fehlt beim Start – soll fixer Startpunkt sein
-**B-03**: Kein Sound trotz Implementierungsmöglichkeit
-**B-04**: Kein Feedback bei Platzierungsfehlern (nur rot)
-**B-05**: Speicherfunktion nicht fertiggestellt
-**B-06**: Zeitreise verworfen, aber UI-Reste vorhanden?
+**B-02**: Kein Sound trotz Implementierungsmöglichkeit
+**B-03**: Kein Feedback bei Platzierungsfehlern (nur rot)
+**B-04**: Speicherfunktion nicht fertiggestellt
+**B-05**: Zeitreise verworfen, aber UI-Reste vorhanden?
 
 ---
 
