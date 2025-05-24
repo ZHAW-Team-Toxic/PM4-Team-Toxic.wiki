@@ -131,7 +131,7 @@ Die Architektur von *Frontier* basiert auf einem modularen Aufbau unter Verwendu
 - **Framework**: libGDX
 - **ECS-Framework**: Ashley
 
-- **Build- und Deployment**: Gradle, GitHub Actions (CI/CD)
+- **Build- und Deployment**: Gradle, GitHub Actions (CI/CD), Spotless (Code formatting), Construo (Artifact build), Sonarqube (Code scanning)
 - **Projektstrukturierung**: Modularisiert in UI, Rendering, Logic, ECS-Komponenten
 
 **C4-Architekturmodell (Ausblick)**
@@ -145,7 +145,7 @@ Zeigt, wie das Spielsystem "Frontier" mit externen Akteuren und Services (Spiele
 Dieses Diagramm zeigt die übergeordneten Systeme und Akteure, mit denen Frontier interagiert. Der Spieler startet das Spiel über einen separaten Game Launcher, welcher vor Spielbeginn GitHub auf neue Versionen prüft. Das eigentliche Spiel wird dann lokal ausgeführt. Entwickler veröffentlichen neue Builds ebenfalls über GitHub. Das Diagramm grenzt Frontier klar von Update-Mechanismen und externen Diensten ab.
 
 - **Container Diagram (Level 2 – Container View):**  
-Zeigt die internen Hauptcontainer von *Frontier*, wie UI, Game-Loop und Ressourcensystem, und deren Zusammenspiel.
+Zeigt die internen Hauptcontainer von *Frontier* und deren Zusammenspiel.
 ![C4 - Level 2 drawio](https://github.com/user-attachments/assets/e1511d30-c9b1-41ea-a7c0-15264e8e372f)
 
 Die Container-Ansicht zeigt die interne Struktur des Frontier-Systems. Sie umfasst den Desktop-Client (die Spielanwendung selbst) und das lokale Dateisystem zur Speicherung von Spielständen im JSON-Format. Der Launcher ist als separates System dargestellt. Der Frontier Desktop Client ist modular aufgebaut: Spiellogik und Speichersysteme sind klar getrennt. GitHub dient ausschliesslich als Quelle für Updates. Die Containeransicht bildet damit die grobe technologische Gliederung des Spiels ab.
@@ -153,14 +153,14 @@ Die Container-Ansicht zeigt die interne Struktur des Frontier-Systems. Sie umfas
 Die gestrichelte Linie stellt im Diagramm einen Lesezugriff durch das System dar, während die durchgezogene Linie eine aktive Systeminteraktion oder Schreibvorgang beschreibt.
 
 - **Component Diagram (Level 3 – Component View):**  
-Zeigt die interne Aufteilung des ECS-Containers aus Level 2 in seine Subsysteme (z. B. TowerSystem, DamageSystem).
+Zeigt die interne Aufteilung des ECS-Containers aus Level 2 in seine Subsysteme.
 ![C4 - Level 3 drawio](https://github.com/user-attachments/assets/2073180d-94aa-45e2-9c70-d9d520c4b811)
 
 Das Komponentendiagramm fokussiert sich auf die innere Struktur des Frontier Desktop Clients. Es zeigt, wie Subsysteme wie UI, Eingabe, ECS, Speichermanagement, Audio, Konfiguration, Asset-Verwaltung und Rendering zusammenarbeiten. Dabei folgt das Spiel einem Entity-Component-System-Ansatz (Ashley), bei dem Logik in Systems und Daten in Components gekapselt sind. Die Trennung zwischen Asset Manager (Ressourcen) und Render System (Darstellung) sorgt für klare Verantwortung und gute Erweiterbarkeit. Die Komponenten sind lose gekoppelt und ermöglichen eine modulare Weiterentwicklung des Prototyps.
 
 **Hinweis zu Level 4 (Code/Klassenebene):**  
 Das C4-Modell sieht optional ein Level 4 vor, das die Klassenstruktur einzelner Komponenten im Detail zeigt.  
-In Frontier wurde auf ein detailliertes Klassendiagramm bewusst verzichtet, da der Prototyp keinen stabilisierten Code-Fokus auf Subsystem-Design hat. Die bestehende Architektur erlaubt jedoch eine spätere Erweiterung auf Level 4 bei Bedarf.
+In Frontier wurde auf ein detailliertes Klassendiagramm bewusst verzichtet, da der Prototyp keinen stabilisierten Code-Fokus auf Subsystem-Design hat. 
 
 **Kernkomponenten**
 - ECS-Systeme: Gegnerbewegung, Angriff, Ressourcenproduktion, Bauen, Schaden, Sieg/Verlust
