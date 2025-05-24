@@ -455,29 +455,6 @@ Frühzeitig wurde beschlossen, das Ashley Entity-Component-System zu verwenden, 
 
 * **Status:** accepted  
 * **Datum:** Projektstart 
-* **Entscheidungstraeger:** Team
-
-#### Kontext
-
-Um *Frontier* einer breiteren Zielgruppe zugänglich zu machen und mit gaengigen Standards in der Spieleentwicklung uebereinzustimmen, wurde früh entschieden, das Spiel ausschliesslich in englischer Sprache zu gestalten. Darueber hinaus ermöglicht eine durchgehend englische Codebasis (Klassen-, Methoden-, Variablennamen und Kommentare) eine konsistente und international verständliche Projektstruktur.
-
-#### Entscheidung
-
-Sowohl die Benutzeroberflaeche des Spiels als auch der gesamte Quellcode werden ausschliesslich in englischer Sprache umgesetzt.
-
-#### Konsequenzen
-
-- Internationale Nutzbarkeit ohne Lokalisierung  
-- Einheitliche Benennung und bessere Lesbarkeit im Code  
-- Einfachere spaetere Veroeffentlichung auf internationalen Plattformen  
-- Evtl. Einstiegshürde für nicht englischsprachige Teammitglieder, aber langfristiger Wartungsvorteil
-
----
-
-### Entscheidung: Spielsprache und Code sind Englisch
-
-* **Status:** accepted  
-* **Datum:** Projektstart 
 * **Entscheidungsträger:** Projektteam geschlossen  
 
 #### Kontext
