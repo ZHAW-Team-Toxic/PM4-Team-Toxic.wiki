@@ -42,13 +42,13 @@ Die folgenden nicht-funktionalen Anforderungen und Qualitätsattribute bilden di
 
 - **Performance**: Das Spiel soll mit mindestens 30 FPS flüssig laufen, auch auf ressourcenschwächeren Systemen. Durch den Einsatz von **libGDX**, **Ashley ECS** und **Atlas-Spritesheets** wird eine effiziente Rendering- und Ressourcenverwaltung sichergestellt.
 
-- **Plattformkompatibilität**: Die Anwendung wird als Desktop-Spiel für **Windows** entwickelt und läuft grundsätzlich auf allen Plattformen, die eine aktuelle Java-Umgebung unterstützen.&#x20;
+- **Plattformkompatibilität**: Die Anwendung wird als Desktop-Spiel für **Windows** entwickelt und läuft grundsätzlich auf allen Plattformen, die eine aktuelle Java-Umgebung unterstützen.
 
 - **Benutzerfreundlichkeit**: Die Benutzeroberfläche ist minimalistisch und selbsterklärend. Das Spiel soll ohne Anleitung intuitiv spielbar sein. Ein integriertes Tutorial ist nicht vorgesehen; stattdessen wird eine Anleitung mit Tipps, Lore und Spielführung im begleitenden Game-Booklet bereitgestellt.
 
 - **Erweiterbarkeit**: Architektur und Code sind modular aufgebaut. Funktionen wie neue Gebäude, Gegnerarten oder zufällige Kartengenerierung können später ohne Redesign ergänzt werden.
 
-- **Wartbarkeit**: Der Code folgt Clean-Code-Prinzipien. Ein **Code Formatter** wird verwendet. **SonarQube** ist bereits integriert und aktiv im Einsatz; die Konfiguration wird derzeit noch feinjustiert, um die Codequalität gezielt zu überwachen und Verbesserungspotenziale zuverlässig aufzuzeigen.
+- **Wartbarkeit**: Der Code orientiert sich an den Prinzipien des *Clean Code*. Zur einheitlichen Formatierung wird **Spotless** eingesetzt. Zudem ist **SonarQube** bereits integriert und aktiv im Einsatz. Da wir die kostenlose Lizenz von **SonarCloud** nutzen, kann die Mindestanforderung für die Testabdeckung (80 %) nicht angepasst werden – dieses Kriterium muss daher nicht erfüllt werden. Die Konfiguration von SonarQube wird derzeit weiter verfeinert, um die Codequalität gezielt zu überwachen und konkrete Verbesserungspotenziale zuverlässig aufzuzeigen.
 
 - **Zuverlässigkeit**: Es besteht keine spezielle Fehlerbehandlung oder Failover-Logik. Das Spiel wird als Prototyp mit einfacher Stabilität entwickelt.
 
