@@ -195,23 +195,12 @@ Weitere klassische externe Schnittstellen wie Web-APIs, Multiplayer-Verbindungen
 ## Aufbau und Grundstruktur
 Das Spiel basiert auf einem modularen Entity-Component-System (ECS) mit dem Ashley-Framework. Die Spiellogik ist in Systems und Components aufgeteilt:
 
-| **Element** | **Beispiele** |
-|:--|:--|
-| Systems | ResourceSystem, DamageSystem, EnemySystem, BuildSystem |
-| Components | PositionComponent, HPComponent, ResourceComponent, EnemyComponent |
+| **Element**    | **Beispiele**                                                      | **Beschreibung** |
+|:--------------|:--------------------------------------------------------------------|:-----------------|
+| Systems       | ResourceSystem, DamageSystem, EnemySystem, BuildSystem             | Verarbeiten die Logik im Spiel. Jedes System reagiert auf bestimmte Komponenten und führt darauf basierende Aktionen aus (z. B. Bewegung, Schaden, Ressourcenverwaltung). |
+| Components    | PositionComponent, HPComponent, ResourceComponent, EnemyComponent  | Reine Datencontainer ohne Logik. Sie speichern den Zustand eines Entitätsmerkmals, z. B. Position, Lebenspunkte oder Ressourcen. |
 
 Der Game-Loop wird vom zentralen Controller gesteuert, der die Ereignisse in die jeweiligen Systeme verteilt.
-
-## Zeitreise-Mechanik
-Die Zeitreise-Funktionalität speichert zum Ende eines Spieltages den Zustand aller relevanten Entitäten. Beim Aktivieren der Zeitreise wird dieser Zustand wiederhergestellt.
-
-**Gespeicherte Elemente:**
-- Gebäude (Position, Typ, Lebenspunkte)
-- Ressourcenstände
-- Gegnerzustände (optional je nach Implementierung)
-- Spielstatus (aktueller Tag, Fortschritt)
-
-Format: Speicherung erfolgt als JSON-Daten.
 
 ## Save/Load-Mechanik
 Speicherungen erfolgen lokal auf dem Dateisystem in JSON-Format. Der Speichervorgang erfasst:
@@ -219,8 +208,8 @@ Speicherungen erfolgen lokal auf dem Dateisystem in JSON-Format. Der Speichervor
 | **Gespeicherte Daten** | **Beschreibung** |
 |:--|:--|
 | Gebäude-Status | Typ, Position, Lebenspunkte |
-| Ressourcen | Gold, Holz, Stein, Eisen |
-| Tageszyklus | Aktueller Tag, Zeitreise-Status |
+| Ressourcen | Holz, Stein, Eisen |
+| Tageszyklus | Aktueller Tag|
 
 Der Ladevorgang beinhaltet den Tag und beginnt an diesem neu in der Phase bevor die Gegnerwelle startet.
 
@@ -228,8 +217,16 @@ Der Ladevorgang beinhaltet den Tag und beginnt an diesem neu in der Phase bevor 
 Das Balancing erfolgt über eine exponentielle Funktion, die die Schwierigkeit progressiv steigert.
 
 **Beispiel:**
-Gegneranzahl = Basiswert × 1.2^Runde
+Gegneranzahl = a * b^(x * c) + d * sin(x + offset) + base
 
+| **Parameter**                        | **Feldname im Code**             | **Beschreibung**                                                                 |
+|-------------------------------------|----------------------------------|----------------------------------------------------------------------------------|
+| `a = 25`                            | `exponentialStretcher`           | Bestimmt, wie stark die Anzahl der Gegner exponentiell wächst                   |
+| `b = 2.5`                           | `base` (lokal in Methode)        | Basis der Exponentialfunktion                                                   |
+| `c = 0.1`                           | `exponentialFlatOut`             | Flacht das exponentielle Wachstum ab                                            |
+| `d = 5`                             | `difficultyVarianceDuringRound`  | Amplitude der Sinus-Funktion (Varianz in der Schwierigkeit)                     |
+| `offset = 4.55`                     | `offset` (lokal in Methode)      | Verschiebt die Sinuswelle (um glattere Übergänge zu schaffen)                   |
+| `base = 40`                         | `enemyStartingAmount`            | Basisanzahl an Gegnern, die in jeder Runde mindestens erscheinen                |
 
 **Beispiel:**
 - Runde 1: 5 Gegner
@@ -249,7 +246,9 @@ Eine strukturierte Teststrategie wird verwendet, bestehend aus Unit-Tests und In
 | Integrationstests | Zusammenspiel mehrerer Module (z. B. UI + Logic) | Game-Loop + Stage |
 | Screenshot-Tests | Visuelle Überprüfung von UI/Spielbildschirmen | Nur bei wichtigen UI-Elementen |
 
-Eine detaillierte Test-Decision-Matrix ist im `README.md` des Projekts dokumentiert.
+Eine detaillierte Test-Decision-Matrix ist im `README.md` des Projekts dokumentiert. 
+
+TODO: Playbook link
 
 ## Logging
 Für Debugging und Fehleranalyse werden einfache Konsolenlogs genutzt:
@@ -258,10 +257,8 @@ Für Debugging und Fehleranalyse werden einfache Konsolenlogs genutzt:
 - Statusänderungen bei Ressourcen
 - Platzierung und Schaden von Gebäuden
 - Fortschritt und Ablauf von Gegnerwellen
-- Aktivierung der Zeitreise-Funktion
 
 Ziel ist es, Entwicklungs- und Spielfehler während der Tests frühzeitig zu erkennen.
-
 
 # 9. Data
 
