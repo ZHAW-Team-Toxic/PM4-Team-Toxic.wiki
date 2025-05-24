@@ -1,8 +1,8 @@
 # 1. Kontext (Context)
 
-**Frontier** ist ein 2D-Tower-Defense-Spiel im Retro-Stil, das klassische Verteidigungsmechaniken mit strategischem Ressourcenmanagement und einer einzigartigen Zeitreise-Funktion kombiniert. Entwickelt wird es im Rahmen des PM4-Moduls an der ZHAW als spielbarer Prototyp mit vollständiger Gameplay-Loop.
+**Frontier** ist ein 2D-Tower-Defense-Spiel im Retro-Stil, das klassische Verteidigungsmechaniken mit strategischem Ressourcenmanagement kombiniert. Entwickelt wird es im Rahmen des PM4-Moduls an der ZHAW als spielbarer Prototyp mit vollständiger Gameplay-Loop.
 
-Ziel des Spiels ist es, das eigene Hauptquartier (HQ) gegen zunehmend stärkere Gegnerwellen zu verteidigen. Spieler:innen platzieren Verteidigungstürme, errichten Ressourcen- und Produktionsgebäude und nutzen das taktische "Tages-Wiederholen"-Feature, um durch Zeitreise strategisch aus Fehlern zu lernen.
+Ziel des Spiels ist es, das eigene Hauptquartier (HQ) gegen zunehmend stärkere Gegnerwellen zu verteidigen. Spieler:innen platzieren Verteidigungstürme und errichten Ressourcengebäude.
 
 **Produziert wird ein Prototyp** in Java mit der libGDX-Engine. Die Umsetzung erfolgt durch ein interdisziplinäres Team von sieben Studierenden mit Fokus auf Spieleentwicklung, UI/UX und Softwarearchitektur. Das Spiel wird als Desktop-Applikation mit Low-Resource-Footprint entwickelt, wodurch es auf verschiedensten Systemen lauffähig bleibt.
 
