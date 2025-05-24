@@ -182,9 +182,9 @@ In Frontier wurde auf ein detailliertes Klassendiagramm bewusst verzichtet, da d
 
 *Frontier* ist als vollständig lokales Einzelspieler-Spiel konzipiert. Externe Schnittstellen beschränken sich deshalb auf ein Minimum:
 
-- **Update-Prüfung via GitHub**: Beim Start des Spiels wird optional über eine einfache Schnittstelle geprüft, ob im GitHub-Repository eine neue Version verfügbar ist. Falls ja, kann diese heruntergeladen und installiert werden. Die Implementierung erfolgt über GitHub Actions und ggf. einen einfachen HTTP-Request auf eine Raw-Datei oder Release-API.
+- **Update-Prüfung über GitHub**: Beim Start prüft der *Frontier-Launcher*, ob im GitHub-Repository eine neuere Version verfügbar ist. Dazu wird die aktuell installierte Version aus der lokalen `.version` Datei gelesen und mit der neuesten Version über die GitHub Release-API verglichen. Wenn eine neuere Version verfügbar ist, wird der Launcher diese automatisch herunterladen und entpacken. Die Veröffentlichung und Versionierung der Releases erfolgt über GitHub Actions.
 
-- **Dateibasiertes Speichern und Laden**: Der Spielfortschritt wird lokal auf dem Dateisystem gespeichert. Dies stellt eine einfache externe Schnittstelle zum Betriebssystem dar.
+- **Dateibasiertes Speichern und Laden**: Der Spielfortschritt wird lokal auf dem Dateisystem gespeichert. Dies stellt eine einfache externe Schnittstelle zum Betriebssystem dar, der Spielzustand wird in einer JSON Datei gespeichert.
 
 Weitere klassische externe Schnittstellen wie Web-APIs, Multiplayer-Verbindungen, Authentifizierung oder Modding-Interfaces sind bewusst **nicht Teil des Prototyps**. Der Fokus liegt vollständig auf der Spielmechanik und der lokalen Ausführung.
 
