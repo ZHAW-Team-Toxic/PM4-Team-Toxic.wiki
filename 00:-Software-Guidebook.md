@@ -538,10 +538,6 @@ Das Spiel wird ausschliesslich als Einzelspieler-Erlebnis konzipiert. Die gesamt
 * UI und Spiellogik wurden vollständig auf Einzelspielererlebnis abgestimmt
 * Entlastung des Teams bei Testing, Architektur und Kommunikation
 
----
-
-## 12.2 Entscheidungen vor SW 6
-
 ### Game Engine: LibGDX
 
 * Status: accepted  
@@ -562,7 +558,9 @@ Die Entscheidung fiel zugunsten von LibGDX, da zwei Teammitglieder bereits fundi
 
 ---
 
-### Entscheidung: Logging via System.out zur Unterstützung der Entwicklung
+## 12.2 Entscheidungen vor SW 6
+
+### Entscheidung: Logging via Gdx.app.debug zur Unterstützung der Entwicklung
 
 * **Status:** accepted
 * **Datum:** [27-03-2025]
@@ -574,7 +572,7 @@ Während der Implementierung komplexerer UI- und Systeminteraktionen zeigte sich
 
 #### Entscheidung
 
-Es wurde beschlossen, gezielte Konsolen-Ausgaben (`System.out.println`) zu verwenden, um den Zustand von Systemen, Ressourcen und Interaktionen während der Entwicklung transparent zu machen.
+Es wurde beschlossen, gezielte Konsolen-Ausgaben (`Gdx.app.debug`) zu verwenden, um den Zustand von Systemen, Ressourcen und Interaktionen während der Entwicklung transparent zu machen.
 
 #### Begründung
 
@@ -594,7 +592,7 @@ Es wurde beschlossen, gezielte Konsolen-Ausgaben (`System.out.println`) zu verwe
 
 ## 12.3 Entscheidungen vor SW 7
 
-### Entscheidung: Assets können unterschiedliche Tile-Größen haben (z. B. 1 oder 3 Tiles breit)
+### Entscheidung: Assets können unterschiedliche Tile-Grössen haben (z. B. 1 oder 3 Tiles breit)
 
 * Status: accepted  
 * Datum: [03-04-2025]  
@@ -602,18 +600,18 @@ Es wurde beschlossen, gezielte Konsolen-Ausgaben (`System.out.println`) zu verwe
 * Technische Story: [Kein Ticket verlinkt]
 
 #### Kontext und Problemstellung  
-Bisher unterstützt der Code nur Assets, die genau eine Kachel (Tile) breit sind. Dies limitiert das visuelle und funktionale Design der Spielwelt erheblich. Wir möchten auch größere Assets ermöglichen, z. B. Gebäude, die drei Kacheln breit sind, um mehr Vielfalt und strategische Tiefe im Gameplay zu schaffen. Daher muss der Code angepasst werden, damit verschiedene Asset-Größen unterstützt werden.
+Bisher unterstützt der Code nur Assets, die genau eine Tile breit sind. Dies limitiert das visuelle und funktionale Design der Spielwelt erheblich. Wir möchten auch grössere Assets ermöglichen, z. B. Gebäude, die drei Kacheln breit sind, um mehr Vielfalt und strategische Tiefe im Gameplay zu schaffen. Daher muss der Code angepasst werden, damit verschiedene Asset-Grössen unterstützt werden.
 
 #### Entscheidungsgründe  
 - Flexibleres Game Design  
 - Bessere visuelle Vielfalt  
-- Vorbereitung auf zukünftige Gebäudetypen mit größeren Abmessungen  
+- Vorbereitung auf zukünftige Gebäudetypen mit grösseren Abmessungen  
 - Reduktion von Workarounds im Level-Design
 
 #### Betrachtete Optionen  
-- Status quo beibehalten (nur 1-Kachel-große Assets)  
+- Status quo beibehalten (nur 1-Tile-grosse Assets)  
 - Unterstützung für mehrere Breiten (z. B. 1 oder 3 Tiles)  
-- Dynamische Größen für Assets vollständig einführen (beliebige Breiten)
+- Dynamische Grössen für Assets vollständig einführen (beliebige Breiten)
 
 #### Ergebnis  
 **Ausgewählte Option: Unterstützung für mehrere Breiten (z. B. 1 oder 3 Tiles)**  
@@ -669,7 +667,7 @@ Schnellere und fokussiertere Tests.
 
 ---
 
-### Entscheidung: Stil von 16x16 auch für größere Gebäude beibehalten
+### Entscheidung: Stil von 16x16 auch für grössere Gebäude beibehalten
 
 * Status: accepted  
 * Datum: [05-05-2025]  
@@ -679,7 +677,7 @@ Schnellere und fokussiertere Tests.
 Visuelle Konsistenz und technische Einfachheit.
 
 #### Entscheidung  
-Keine detaillierteren Tiles (z. B. 32x32). Falls nötig, größere Strukturen durch Upscaling von 16x16 mit Nearest-Neighbor erzeugen.
+Keine detaillierteren Tiles (z. B. 32x32). Falls nötig, grössere Strukturen durch Upscaling von 16x16 mit Nearest-Neighbor erzeugen.
 
 #### Konsequenzen  
 Weniger Sprite-Aufwand, konsistentes visuelles Erscheinungsbild.
@@ -696,7 +694,7 @@ Weniger Sprite-Aufwand, konsistentes visuelles Erscheinungsbild.
 Wird bereits durch Gebäudelogik unterstützt.
 
 #### Entscheidung  
-Ressourcen dürfen auch mehr als eine Kachel belegen (z. B. große Steine).
+Ressourcen dürfen auch mehr als eine Kachel belegen (z. B. grosse Steine).
 
 #### Konsequenzen  
 Mehr Designmöglichkeiten mit minimalem Mehraufwand.
@@ -812,7 +810,7 @@ Starre oder lineare Modelle boten zu wenig Skalierbarkeit und Herausforderung.
 
 #### Entscheidung  
 Gegneranzahl wird pro Runde durch Funktion berechnet:  
-`f(x) = a * b^(x * c) + d * sin(x + e) + f 
+`f(x) = a * b^(x * c) + d * sin(x + offset) + base 
 Die Gegnertypverteilung erfolgt prozentual anhand definierter Schwellenwerte (z. B. Runde 5, 8, 12).
 
 #### Konsequenzen  
