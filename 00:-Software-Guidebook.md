@@ -777,6 +777,35 @@ Die Zeitreise-Funktion wird nicht weiterverfolgt und aus dem Scope von SW 10 ges
 - Potenzial für Wiedereinführung in späterer Version erhalten
 
 ---
+### Entscheidung: Git-Tagging-Strategie für Releases
+
+* **Status:** accepted  
+* **Datum:** [05-05-2025]  
+* **Entscheidungsträger:** Thomas Hilberink
+
+#### Kontext
+
+Da *Frontier* und der dazugehörige Launcher getrennt versioniert und entwickelt werden, wird eine eindeutige und konsistente Tagging-Strategie benötigt. Diese soll auf einen Blick erkennbar machen, welche Komponente betroffen ist, und eine saubere Trennung der Release-Historie ermöglichen – insbesondere für automatisierte Prozesse wie Update-Prüfungen und Changelogs.
+
+#### Entscheidung
+
+Die folgende Git-Tagging-Strategie wird verbindlich verwendet:
+
+- **Spiel (Frontier):** `frontier-v<game_version>`  
+- **Launcher:** `frontier-launcher-v<launcher_version>`
+
+Beispiele:
+- `frontier-v1.3.0` – Release der Spielversion 1.3.0  
+- `frontier-launcher-v0.9.2` – Release der Launcher-Version 0.9.2
+
+#### Konsequenzen
+
+- Klare Trennung zwischen Spiel- und Launcher-Releases  
+- Einfaches automatisiertes Parsen und Filtern in CI/CD-Pipelines  
+- Verbesserte Übersichtlichkeit in Git-Tags und GitHub-Release-Übersichten  
+- Einheitliches Namensschema für künftige Tools oder Versionierungsprozesse
+
+---
 
 ## 12.7 Entscheidungen vor SW 11
 
