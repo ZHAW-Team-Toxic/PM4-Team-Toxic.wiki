@@ -151,7 +151,8 @@ Die gestrichelte Linie stellt im Diagramm einen Lesezugriff durch das System dar
 
 - **Component Diagram (Level 3 – Component View):**  
 Zeigt die interne Aufteilung des ECS-Containers aus Level 2 in seine Subsysteme (z. B. TowerSystem, DamageSystem).
-![component_diagram_frontier](https://github.com/user-attachments/assets/891dad4f-b587-446f-998a-2c62e06def84)
+![C4 - Level 3 drawio](https://github.com/user-attachments/assets/22942421-c2d3-4ba2-a75a-a87fb78db8a9)
+
 
 
 | **Farbe** | **Bedeutung** |
