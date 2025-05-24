@@ -100,20 +100,23 @@ Die Entwicklung von *Frontier* orientiert sich an bewährten Prinzipien aus Soft
 - **Entity-Component-System (ECS)**: Das Spiel verwendet das Ashley-Framework, ein leichtgewichtiges ECS-Modell, das Flexibilität und Trennung von Zuständigkeiten in der Spiellogik ermöglicht. Diese Entscheidung basiert auf den Erfahrungen aus dem vorherigen PM3-Projekt, wo eine klassische objektorientierte Architektur zu hoher Komplexität und Unübersichtlichkeit geführt hat. Die Struktur von Ashley wird im gesamten Projekt strikt durchgezogen.
 - **Modularisierung**: Spiellogik, UI und Rendering sind klar getrennt, um Erweiterbarkeit und Wiederverwendbarkeit zu fördern.
 - **Single Responsibility Principle (SRP)**: Komponenten und Systeme erfüllen jeweils genau eine klar definierte Aufgabe.
-- **TODO**: Besprechung weiterer möglicher Architekturprinzipien mit dem Entwicklungsteam (z. B. Eventsystem, IoC).
+- **Event-Driven Architecture**: Zur Entkopplung von Systemen kommt ein Eventsystem zum Einsatz, das Spielereignisse asynchron verarbeitet.
+- **Data-Driven Design**: Einheiten, Gebäude und Karten werden aus externen Dateien (z. B. JSON, TMX) geladen, um das Verhalten leicht anpassbar zu machen.
+- **Layered Architecture**: UI, Spiellogik (ECS) und Ressourcen sind klar getrennt, um eine strukturierte, wartbare und erweiterbare Spielarchitektur zu gewährleisten.
 
 ## Programmierprinzipien
 
 - **Clean Code**: Der Code wird nach sauberen Stilrichtlinien geschrieben, unterstützt durch automatisierte Formatierung und die Analyse durch **SonarQube**.
-- **Testgetriebene Entwicklung (TDD-Light)**: Wo sinnvoll, werden Unit-Tests geschrieben – insbesondere bei neuen Features durch die jeweiligen Entwickler. Es kommen **JUnit** für Unit-Tests und **Mockito** für Mocking von Eingaben und Umgebungszuständen zum Einsatz.
-- **Dokumentation**: Funktionen und zentrale Mechaniken werden über Kommentare, Markdown-Dateien und ein begleitendes GitHub-Wiki dokumentiert.
-- **TODO**: Detailabsprache zu spezifischen Namenskonventionen und Design-Patterns im Code.
+- **Testgetriebene Entwicklung (TDD-Light)**: Wo sinnvoll, werden Unit-Tests geschrieben, insbesondere bei neuen Features durch die jeweiligen Entwickler. Es kommen **JUnit** für Unit-Tests und **Mockito** für Mocking von Eingaben und Umgebungszuständen zum Einsatz. Für die Ashley engine werden hauptsächlich **Integrationstests** ausgeführt.
+- **Dokumentation**: Funktionen und zentrale Mechaniken werden über Kommentare, Markdown-Dateien und ein begleitendes GitHub-Wiki dokumentiert. 
+- **Factory Pattern**: Zur Erstellung komplexer Objekte (z. B. Einheiten, Partikel, UI-Elemente) kommen Factory-Klassen zum Einsatz, um die Erzeugung zu kapseln und zu vereinheitlichen.
+- **Observer Pattern**: Für lose gekoppelte Kommunikation zwischen Systemen, z. B. bei Zustandsänderungen von Einheiten oder UI-Events, wird das Observer-Pattern eingesetzt, um Ereignisse effizient zu verteilen.
 
 ## Entwicklungsprozess
 
 - **Agiles Vorgehen**: Die Entwicklung erfolgt in zweiwöchentlichen Sprints mit regelmässigen Demos. Beim Planen jedes Sprints wird eine kurze Retrospektive zum vorherigen Sprint durchgeführt.
 - **GitHub-Workflow**: Entwicklung erfolgt über Feature-Branches mit Pull Requests und Code Reviews. Als unterstützende Tools werden **Desktop-Git-Clients** verwendet, um eine übersichtliche Versionskontrolle zu gewährleisten.
-- **Kontinuierliche Integration**: GitHub Actions übernimmt Build-Checks und perspektivisch Update-Prüfungen im Spiel selbst.
+- **Kontinuierliche Integration**: GitHub Actions übernimmt Build-Checks.
 - **Aufgabenverwaltung**: Das Team nutzt **GitHub Projects** zur Verwaltung von Tasks, User Stories und Issues. Die Kommunikation erfolgt über **Microsoft Teams**.
 - **Rollenverteilung**: Es besteht eine klare interne Rollenverteilung, wie sie in der Projektskizze dokumentiert ist.
 
