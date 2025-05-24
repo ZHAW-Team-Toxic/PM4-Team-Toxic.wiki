@@ -106,7 +106,7 @@
 
 ---
 
-Zwischenschritt: Spiel springt automatisch zum nächsten Tag
+Zwischenschritt: Spiel springt kann tot des letzten Gegners automatisch zum nächsten Tag
 * Status: \[  ]
 
 ---
