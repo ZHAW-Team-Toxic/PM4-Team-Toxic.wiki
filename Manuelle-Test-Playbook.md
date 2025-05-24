@@ -4,15 +4,16 @@
 
 ---
 
-## Allgemeine Hinweise
+## ✅ Allgemeine Hinweise
 
-* Vor jedem Test: Spiel mit `./gradlew lwjgl3:run` (Linux/macOS) oder `gradlew.bat lwjgl3:run` (Windows) starten
-* Standard-Map laden
-* Teststatus dokumentieren:
-
-  * `funktioniert`
-  * `teilweise`
-  * `fehlt/fehlerhaft`
+- Spiel starten mit:
+  - `./gradlew lwjgl3:run` (Linux/macOS)
+  - `gradlew.bat lwjgl3:run` (Windows)
+- Standard-Map verwenden
+- Teststatus markieren:  
+  - [ ] funktioniert  
+  - [ ] teilweise  
+  - [ ] fehlt/fehlerhaft
 
 ---
 
