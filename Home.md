@@ -2,6 +2,12 @@
 
 This wiki provides an overview of important project resources, including our software documentation, iteration reviews, and design guidelines.
 
+## Developer setup
+
+Below you’ll find essential information for setting up your development environment and on how you can contribute to the repo:
+
+* [Developer setup (in German)](https://github.com/ZHAW-Team-Toxic/PM4-Team-Toxic/wiki/Developer-setup-up)
+
 ## Project Documentation and Reviews
 
 * [Software Guidebook (in German)](https://github.com/ZHAW-Team-Toxic/PM4-Team-Toxic/wiki/00:-Software-Guidebook)
