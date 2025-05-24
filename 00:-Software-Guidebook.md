@@ -348,8 +348,8 @@ Die Installation und Ausführung von *Frontier* ist einfach und erfolgt über de
 
 ## Für **Entwickler**
 
+[Developer setup](https://github.com/ZHAW-Team-Toxic/PM4-Team-Toxic/wiki/Developer-setup-up)
 
-[Devleoper setup](https://github.com/ZHAW-Team-Toxic/PM4-Team-Toxic/wiki/Developer-setup-up)
 Entwickler benötigen Zugriff auf den Quellcode und eine geeignete Entwicklungsumgebung.
 
 | **Schritt**           | **Beschreibung**                                                                 |
