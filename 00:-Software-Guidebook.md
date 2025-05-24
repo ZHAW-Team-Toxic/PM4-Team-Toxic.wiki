@@ -172,7 +172,7 @@ In Frontier wurde auf ein detailliertes Klassendiagramm bewusst verzichtet, da d
 
 
 **Besonderheiten**
-- **Kartenaufbau**: Unterstützt manuelle oder prozedural generierte Karten mit Zonenlogik (HQ, Ressourcenzonen, Gegnerzonen)
+
 - **Balancing-Logik**: Geplant durch mathematische Kurvenfunktion basierend auf Runde/Tag
 
 ---
