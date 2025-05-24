@@ -390,14 +390,8 @@ Developer starter guide: [Developer setup](https://github.com/ZHAW-Team-Toxic/PM
 ## Überwachungs- und Support-Funktionen
 Das Spiel *Frontier* setzt einfache Debugging-Mechanismen für den Entwicklungsprozess ein. Diese Funktionen unterstützen die Entwickler, sind aber für Spieler:innen im normalen Betrieb nicht sichtbar.
 
-| **Funktion** | **Beschreibung** |
-|:--|:--|
-| Debug-Logging | Gezielt gesetzte Konsolen-Ausgaben während der Laufzeit zur Unterstützung der Fehleranalyse |
-| Fehlermeldungen | Fehler werden als Konsolen-Ausgaben während des Spiels angezeigt |
-| Laufzeitanalyse | Entwickler können während des Spiels über die Konsole Statusinformationen überprüfen |
 > **Hinweis:** 
 > Die Art und Menge der Debug- und Status-Logs wird von den jeweiligen Entwickler:innen je nach Komplexität und Bedarf des bearbeiteten Issues individuell festgelegt.
-
 
 ## Fehler- und Statuslogging
 - Alle Logs sind **volatile**: Sie werden **nicht gespeichert**, sondern existieren nur während der aktuellen Spielsitzung.
@@ -408,13 +402,8 @@ Das Spiel *Frontier* setzt einfache Debugging-Mechanismen für den Entwicklungsp
 - Keine strukturierte Speicherung oder Analyse der Logs vorgesehen.
 - Logs dienen ausschliesslich der kurzfristigen Fehlererkennung im Entwicklungsprozess.
 
-## Manuelle Administration
-- Für Spieler:innen sind **keine manuellen Administrationsaufgaben** erforderlich.
-- Savegames werden automatisch verwaltet und benötigen keine Eingriffe.
-
 ## Konfigurationsänderungen und Neustart
 - Aktuell gibt es keine Grafikeinstellungen im Spiel.
-- **Soundeinstellungen** (z. B. Lautstärke) können dynamisch während des Spiels angepasst werden, ohne dass ein Neustart erforderlich ist.
 - Sollte in Zukunft eine Konfigurationsänderung für Grafikoptionen implementiert werden, könnte ein Neustart notwendig werden.
 
 ## Besonderheiten
