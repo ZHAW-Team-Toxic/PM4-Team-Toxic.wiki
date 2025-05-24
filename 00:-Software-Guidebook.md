@@ -383,6 +383,7 @@ Entwickler benötigen Zugriff auf den Quellcode und eine geeignete Entwicklungsu
 
 
 Developer starter guide: [Developer setup](https://github.com/ZHAW-Team-Toxic/PM4-Team-Toxic/wiki/Developer-setup-up)
+
 ---
 
 # 11. Operation und Support
