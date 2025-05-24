@@ -12,23 +12,21 @@ Ziel des Spiels ist es, das eigene Hauptquartier (HQ) gegen zunehmend stärkere 
 
 # 2. Ziele und Hauptfunktionen (Objectives and functional overview)
 
-Ziel von **Frontier** ist die Entwicklung eines funktionalen Prototyps mit einer vollständigen Gameplay-Loop. Das Spiel soll die zentralen Mechaniken eines Tower-Defense-Systems abbilden und um strategisches Ressourcenmanagement sowie eine innovative Zeitreise-Funktion erweitern. Dabei stehen Spielbarkeit, technologische Machbarkeit und Erweiterbarkeit im Fokus.
+Ziel von **Frontier** ist die Entwicklung eines funktionalen Prototyps mit einer vollständigen Gameplay-Loop. Das Spiel soll die zentralen Mechaniken eines Tower-Defense-Systems abbilden und um strategisches Ressourcenmanagement erweitern. Dabei stehen Spielbarkeit, technologische Machbarkeit und Erweiterbarkeit im Fokus.
 
 Die wesentlichen Funktionen des Spiels sind:
 
-- **Verteidigung durch Türme und Strukturen:** Spieler:innen platzieren Verteidigungstürme und andere Strukturen strategisch auf einer Karte, um sich gegen Wellen von Gegnern zu verteidigen.
-- **Ressourcenmanagement:** Rohstoffe wie Holz, Stein, Eisen und Gold werden durch Gebäude generiert und müssen effizient verwaltet werden, um Bau, Upgrades und Reparaturen zu ermöglichen.
-- **Zeitreise-Mechanik:** Das Hauptquartier (HQ) kann nach einer bestimmten Anzahl an Spieltagen einen "Rewind" auslösen, um den letzten Tag zu wiederholen. Diese Funktion erlaubt taktisches Experimentieren und Lernen aus Fehlern.
+- **Verteidigung durch Türme:** Spieler:innen platzieren Verteidigungstürme strategisch auf einer Karte, um sich gegen Wellen von Gegnern zu verteidigen.
+- **Ressourcenmanagement:** Rohstoffe wie Holz, Stein und Eisen werden durch Gebäude generiert und müssen effizient verwaltet werden, um den Bau weiterer Gebäude zu ermöglichen.
 - **Dynamisch steigender Schwierigkeitsgrad:** Gegnerwellen werden progressiv, Welle für Welle, anspruchsvoller, wodurch sich das Spiel stetig weiterentwickelt und die Spieler:innen zu Optimierungen zwingt.
-- **Modulare Gebäudestrukturen:** Unterschiedliche Gebäudearten mit individuellen Eigenschaften und Lebenspunkten können errichtet und verbessert werden.
+- **Modulare Gebäudestrukturen:** Unterschiedliche Gebäudearten mit individuellen Eigenschaften und Lebenspunkten können errichtet werden.
 - **Benutzerfreundliches UI:** Intuitive Steuerung, reduzierte Menüs und klare Rückmeldungen erleichtern den Einstieg und fördern den Spielfluss.
 - **Audiovisuelle Atmosphäre:** Hintergrundmusik, Soundeffekte und Ambience-Sounds erzeugen ein stimmiges Spielerlebnis.
 
 Ein erfolgreicher Projektabschluss ist erreicht, wenn:
-- Die definierte Gameplay-Loop (Bauen, Ressourcen sammeln, Welle abwehren, Zeitreise) vollständig implementiert ist
+- Die definierte Gameplay-Loop (Bauen, Ressourcen sammeln, Welle abwehren) vollständig implementiert ist
 - Das Spiel fehlerfrei lauffähig ist (inkl. Build)
-- Die Zeitreise-Funktion spielentscheidend nutzbar ist
-- und das Spiel mindestens eine manuell erstellte Karte vollständig unterstützt
+- Das Spiel mindestens eine manuell erstellte Karte vollständig unterstützt
 
 Zusätzlich sollen im Hintergrund folgende technische und organisatorische Grundlagen umgesetzt werden:
 - Automatisiertes Testing: Aufbau einer Teststruktur für Kernmechaniken, z. B. Ressourcenverteilung, Gegnerverhalten und Siegbedingungen
