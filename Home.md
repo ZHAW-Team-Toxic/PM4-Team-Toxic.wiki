@@ -20,3 +20,4 @@ Below are resources that explain key design decisions and how to use important t
 * [LibGDX guide](https://github.com/ZHAW-Team-Toxic/PM4-Team-Toxic/wiki/Libgdx-Guide) 
 * [Tiled Map-Editor guide](https://github.com/ZHAW-Team-Toxic/PM4-Team-Toxic/wiki/Map%E2%80%90editor-Tiled)
 * [Tower Design](https://github.com/ZHAW-Team-Toxic/PM4-Team-Toxic/wiki/Tower-Design)
+* [Skincomposer Documentation](https://github.com/ZHAW-Team-Toxic/PM4-Team-Toxic/wiki/Skincomposer-Documentation)
