@@ -739,6 +739,23 @@ Nur 1x1-Wand-Tiles zulassen.
 #### Konsequenzen  
 Vereinfachte Implementierung, Verzicht auf Festungs-Optik.
 
+### Entscheidung: Verzicht auf Zeitreise-Funktion
+
+* Status: accepted  
+* Datum: [24-05-2025]  
+* Entscheidungsträger: Manuel Strenge
+
+#### Kontext  
+Die geplante Zeitreise-Mechanik hätte Entwicklungsaufwand erfordert, insbesondere in den Bereichen Spielzustandsverwaltung, Benutzeroberfläche und Balancing. Aufgrund des aktuellen Projektzeitrahmens ist eine saubere und fehlerfreie Umsetzung nicht realistisch.
+
+#### Entscheidung  
+Die Zeitreise-Funktion wird nicht weiterverfolgt und aus dem Scope von SW 10 gestrichen.
+
+#### Konsequenzen  
+- Fokus auf stabile Kernmechaniken (Kampf, Bau, Verteidigung)  
+- Reduzierung von Komplexität und Entwicklungsrisiko  
+- Potenzial für Wiedereinführung in späterer Version erhalten
+
 ---
 
 ## 12.7 Entscheidungen vor SW 11
