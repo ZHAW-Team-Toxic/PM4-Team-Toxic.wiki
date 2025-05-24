@@ -305,8 +305,8 @@ Das Spiel *Frontier* wird vollständig lokal auf Systemen betrieben.
 ## Hardwareanforderungen
 - Jedes Gerät, das Windows 11 oder eine vergleichbare moderne Umgebung flüssig betreiben kann, genügt.
 - Empfohlene (geschätzte) Mindestanforderungen:
-  - 4–8 GB RAM
-  - 500 MB freier Speicherplatz
+  - min 4 GB RAM
+  - 1 GB freier Speicherplatz
 
 ## Besonderheiten
 - Keine Server, Cloud-Komponenten oder externe Infrastrukturanforderungen.
@@ -318,41 +318,68 @@ Das Spiel *Frontier* wird vollständig lokal auf Systemen betrieben.
 
 # 10. Installation (Deployment)
 
-## Installationsübersicht
-Die Installation und das Deployment von *Frontier* erfolgt über GitHub und den eigens entwickelten Launcher.
+## Für **Spieler**
 
-| **Schritt** | **Beschreibung** |
-|:--|:--|
-| 1. GitHub-Download | Clone oder Download des aktuellen Releases von GitHub |
-| 2. Ausführung des Launchers | Der Launcher prüft automatisch auf neue Versionen via GitHub. |
-| 3. Start des Spiels | Erfolgt über den Launcher, der die lokal gespeicherte oder aktualisierte JAR-Datei startet. |
+Die Installation und Ausführung von *Frontier* ist einfach und erfolgt über den mitgelieferten Launcher.
 
-## Deployment-Details
-- **Update-Prüfung**: Der Launcher führt bei jedem Start eine Prüfung gegen das GitHub-Repository durch.
-- **Download und Aktualisierung**: Falls eine neue Version verfügbar ist, wird diese automatisch heruntergeladen und ersetzt die lokale Version.
-- **Start des Spiels**: Erfolgt manuell über den Launcher.
-- **Rollback**: Keine explizite Rollback-Strategie vorhanden. Bei Problemen muss eine ältere Version manuell neu installiert werden.
+| **Schritt**             | **Beschreibung**                                                                 |
+|-------------------------|----------------------------------------------------------------------------------|
+| 1. GitHub-Download      | Download des aktuellen Releases als ZIP oder Installer von GitHub               |
+| 2. Ausführung des Launchers | Der Launcher prüft automatisch auf neue Versionen bei jedem Start             |
+| 3. Start des Spiels     | Der Launcher startet die lokal gespeicherte oder aktualisierte JAR-Datei        |
 
-## Automatisierungsgrad
-- **Update-Check**: Automatisiert.
-- **Deployment**: Teilautomatisiert (Updates), Spielstart manuell.
+### Besonderheiten für Spieler
 
-## Besonderheiten
-- Die lokalen Spielstände werden bei Updates nicht überschrieben.
-- Keine weitere Konfiguration notwendig: Das Spiel läuft direkt nach dem Update und Start.
+- **Automatische Update-Prüfung** bei jedem Start
+- **Lokale Spielstände bleiben erhalten** – kein Datenverlust bei Updates
+- **Kein automatisches Rollback** – ältere Versionen müssen manuell installiert werden
+- **Keine zusätzliche Konfiguration notwendig** – Spiel startet direkt nach dem Download
 
-## Reflexion & Aufsetzbarkeit
+### Deployment-Details (Spieler)
 
-Das Projekt *Frontier* lässt sich unkompliziert aufsetzen. Nach dem Klonen des Repositories genügt ein einziger Befehl (`./gradlew desktop:run`), um das Spiel im Desktop-Modus zu starten. Dank des Gradle-Wrappers ist keine separate Installation von Abhängigkeiten erforderlich, diese werden automatisch aufgelöst.
+| **Funktion**         | **Status**                |
+|----------------------|---------------------------|
+| Update-Check         | Automatisiert             |
+| Update-Download      | Automatisiert             |
+| Spielstart           | Automatisiert             |
+| Rollback-Option      | Manuell                   |
 
-Die Anleitung im Repository ist aktuell (Stand: Mai 2025) und wurde im Verlauf des Projekts durch alle Teammitglieder erfolgreich angewendet. Kleinere Stolpersteine bestehen in folgenden Bereichen:
+---
 
-- **Java-Version**: Es muss explizit JDK 21 installiert sein.
-- **Asset-Zugriff**: Bei falscher IDE-Konfiguration (z. B. falscher Arbeitsordner) lädt das Spiel zwar, zeigt aber keine Inhalte.
-- **IDE-spezifische Setups**: In manchen Entwicklungsumgebungen muss das `desktop`-Modul manuell als Startkonfiguration gesetzt werden.
-- **Audio-Probleme unter Linux**: Einige Systeme benötigen zusätzliche Bibliotheken zur Soundausgabe.
+## Für **Entwickler**
 
-Diese einfache Infrastruktur- und Deployment-Strategie unterstützt den Fokus von *Frontier* auf ein unkompliziertes, lokal spielbares Tower-Defense-Erlebnis.
+Entwickler benötigen Zugriff auf den Quellcode und eine geeignete Entwicklungsumgebung.
+
+| **Schritt**           | **Beschreibung**                                                                 |
+|-----------------------|----------------------------------------------------------------------------------|
+| 1. Repository klonen  | `git clone https://github.com/…/frontier.git`                                   |
+| 2. Projekt starten    | Ausführung über `./gradlew lwjgl3:run` im Projektverzeichnis                   |
+| 3. IDE-Konfiguration  | Das Modul `desktop` muss als Startmodul in der IDE (z. B. IntelliJ) ausgewählt werden |
+
+### Voraussetzungen
+
+- **Java-Version**: Es muss **JDK 21** installiert sein
+- **Gradle-Wrapper**: Alle Abhängigkeiten werden automatisch über `gradlew` aufgelöst
+- **IDE-Kompatibilität**: Unterstützt IntelliJ IDEA und Eclipse
+- **Audio unter Linux**: Eventuell zusätzliche Bibliotheken erforderlich
+
+---
+
+## Reflexion zur Aufsetzbarkeit
+
+### Für Spieler
+
+- **Intuitiv und wartungsarm**
+- **Keine technischen Vorkenntnisse erforderlich**
+- **Launcher übernimmt Updates und Spielstart**
+
+### Für Entwickler
+
+- **Schneller Einstieg dank Gradle und dokumentiertem Setup**
+- **Typische Hürden:**
+  - JDK-Version muss exakt stimmen
+  - IDE muss Arbeitsverzeichnis korrekt setzen
+  - Bei falschem Asset-Zugriff: Spiel startet, aber ohne Inhalte
 
 ---
 
