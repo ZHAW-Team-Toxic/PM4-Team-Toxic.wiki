@@ -451,6 +451,51 @@ Frühzeitig wurde beschlossen, das Ashley Entity-Component-System zu verwenden, 
 
 ---
 
+### Entscheidung: Spielsprache und Code sind Englisch
+
+* **Status:** accepted  
+* **Datum:** Projektstart 
+* **Entscheidungstraeger:** Team
+
+#### Kontext
+
+Um *Frontier* einer breiteren Zielgruppe zugänglich zu machen und mit gaengigen Standards in der Spieleentwicklung uebereinzustimmen, wurde früh entschieden, das Spiel ausschliesslich in englischer Sprache zu gestalten. Darueber hinaus ermöglicht eine durchgehend englische Codebasis (Klassen-, Methoden-, Variablennamen und Kommentare) eine konsistente und international verständliche Projektstruktur.
+
+#### Entscheidung
+
+Sowohl die Benutzeroberflaeche des Spiels als auch der gesamte Quellcode werden ausschliesslich in englischer Sprache umgesetzt.
+
+#### Konsequenzen
+
+- Internationale Nutzbarkeit ohne Lokalisierung  
+- Einheitliche Benennung und bessere Lesbarkeit im Code  
+- Einfachere spaetere Veroeffentlichung auf internationalen Plattformen  
+- Evtl. Einstiegshürde für nicht englischsprachige Teammitglieder, aber langfristiger Wartungsvorteil
+
+---
+
+### Entscheidung: Spielsprache und Code sind Englisch
+
+* **Status:** accepted  
+* **Datum:** Projektstart 
+* **Entscheidungsträger:** Projektteam geschlossen  
+
+#### Kontext
+
+Um *Frontier* einer internationalen Zielgruppe zugänglich zu machen und gängigen Standards in der Spieleentwicklung zu folgen, wurde frühzeitig festgelegt, dass die Sprache des Spiels sowie des Quellcodes Englisch ist. Eine einheitliche Sprache erhöht die Verständlichkeit, Wartbarkeit und Wiederverwendbarkeit des Projekts – insbesondere bei späterer Veröffentlichung oder externer Mitarbeit.
+
+#### Entscheidung
+
+Sowohl die Benutzeroberfläche (UI) des Spiels als auch alle Codebestandteile (Klassen-, Methoden- und Variablennamen sowie Kommentare) werden vollständig in englischer Sprache umgesetzt.
+
+#### Konsequenzen
+
+- Internationale Nutzbarkeit ohne Übersetzungsaufwand  
+- Einheitliche Benennung und bessere Lesbarkeit im Code  
+- Geringe Einstiegshürde für nicht-englischsprachige Teammitglieder, aber langfristig klarer Vorteil
+
+---
+
 ### Entscheidung: Continuous Delivery über GitHub und lokalen Launcher
 
 * **Status:** accepted
