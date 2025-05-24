@@ -209,3 +209,12 @@ Zwischenschritt: Spiel springt kann tot des letzten Gegners automatisch zum näc
 * Jeder Test soll regelmässig vor Sprintende durchgeführt werden
 * Testergebnis mit Datum, Name und Änderungsstatus protokollieren
 * Bei neuen Features: Neue Test-ID erstellen und an diese Struktur anlehnen
+
+
+
+## LOG:
+Date: 23.05.25
+Generated Buglist from Playbook:
+![grafik](https://github.com/user-attachments/assets/e9d7efd7-e1b2-4d04-85cb-8505fd0d1440)
+
+
