@@ -263,29 +263,18 @@ Ziel ist es, Entwicklungs- und Spielfehler während der Tests frühzeitig zu erk
 # 9. Data
 
 ## Datenmodell
-Das Spiel *Frontier* nutzt ein einfaches Datenmodell, um den Spielstand zu speichern. Die wichtigsten gespeicherten Elemente sind:
-
-| **Datenobjekt** | **Beschreibung** |
-|:--|:--|
-| Hauptquartier (HQ) | Position, Lebenspunkte, Aufladezustand Zeitreise |
-| Ressourcengebäude | Typ (Holzfällerei, Steinbruch, Eisenmine), Position, Produktionsstatus |
-| Verteidigungstürme | Typ, Position, Upgrade-Level, Lebenspunkte |
-| Ressourcenbestand | Gold, Holz, Stein, Eisen (Mengenwerte) |
-| Tagesfortschritt | Aktueller Tag, Status Zeitreise verfügbar/nicht verfügbar |
-| Gegnerinformationen (optional) | Falls nötig: aktive Gegnerpositionen, Zustände |
+Das Spiel *Frontier* nutzt ein einfaches Datenmodell, um den Spielstand per JSON Datei zu speichern. 
 
 ## Speicherort
 - Alle Spielstände werden **lokal** auf dem Client-Rechner gespeichert.
 - Die Speicherung erfolgt im **JSON-Format**.
-- Es gibt keine externe oder cloudbasierte Speicherung.
 
 ## Datenverantwortung (Ownership)
 - Die vollständige Verantwortung über die gespeicherten Daten liegt beim Spieler.
-- Keine Server- oder Backend-Synchronisation.
 - Die Anwendung bietet keinen Schutz vor lokalem Datenverlust (z. B. Löschen der Datei).
 
 ## Mengengerüst
-- Erwartete (grob geschätzte) Grösse eines Savegames: ca. **10–50 KB**.
+- Erwartete (grob geschätzte) Grösse eines Savegames: ca. **100–200 KB**.
 - Optimierung auf minimale Dateigrösse: Nur notwendige Informationen (keine redundanten Daten).
 - Jede Ressource, jedes Gebäude und jede Spielfortschrittsinformation wird effizient serialisiert.
 
