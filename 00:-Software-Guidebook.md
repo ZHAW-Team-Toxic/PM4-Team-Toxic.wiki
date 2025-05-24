@@ -70,9 +70,9 @@ Die Entwicklung von *Frontier* erfolgt im Rahmen eines akademischen Moduls mit b
 
 - **Technologie-Stack**: Die Wahl der Technologien war frei. Es wurde Java mit dem Framework **libGDX** gewählt. Damit ist die Plattformwahl auf Systeme mit Java-Unterstützung begrenzt. Web-, Mobile- oder Cloud-Plattformen werden nicht berücksichtigt.
 
-- **Fehlende Infrastruktur**: Es gibt keinen dedizierten Build-Server. Allerdings ist geplant, mithilfe von **GitHub Actions** eine automatisierte Prüfung beim Spielstart zu implementieren, die erkennt, ob eine neue Version verfügbar ist. Falls ein Update erkannt wird, kann dieses direkt aus dem Git-Repository heruntergeladen werden. Die Builds erfolgen weiterhin lokal, das Deployment wird dadurch jedoch teilautomatisiert.
+- **Fehlende Infrastruktur**: Derzeit steht kein dedizierter Build-Server zur Verfügung. Zudem nutzen wir keine Premium-Variante von **SonarCloud**, weshalb wir bei der Konfiguration der **SonarQube**-Analysen gewissen Einschränkungen unterliegen. Bestimmte Einstellungen können daher nur eingeschränkt angepasst werden.
 
-- **Sicherheitsaspekte**: Aufgrund des rein lokalen Charakters werden keine sicherheitsrelevanten Funktionen implementiert. Highscores, Modding oder Account-Systeme sind nicht vorgesehen.
+- **Sicherheitsaspekte**: Aufgrund des rein lokalen Charakters werden keine sicherheitsrelevanten Funktionen implementiert.
 
 - **Fokus auf Prototyp statt Produkt**: Es wird kein voll ausgereiftes Spiel angestrebt, sondern ein funktionaler Prototyp. Savegames sollen lediglich lokal gespeichert werden können. Cloud-Integration oder persistente Spielstände über mehrere Systeme hinweg werden nicht umgesetzt.
 
