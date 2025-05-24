@@ -4,7 +4,8 @@
 
 ---
 
-## ✅ Allgemeine Hinweise
+## Allgemeine Hinweise
+**Ein Release ist nur erlaubt, wenn alle Tests in diesem Dokument in einem kompletten Playthrough bestanden wurden.**
 
 - Spiel starten mit:
   - `./gradlew lwjgl3:run` (Linux/macOS)
