@@ -41,10 +41,10 @@
   4. UI ist korrekt dargestellt
     1. Rechts oben: Ressourcen
     2. Rechts unten: Knöpfe
-      1. Zahnrad -> Pausenmenü
-      2. Feuer -> Nächste Runde
-      3. Spitzhacke -> Baumenü
-      4. Kaputte Spitzhacke -> Abbrissmenü
+       1. Zahnrad -> Pausenmenü
+       2. Feuer -> Nächste Runde
+       3. Spitzhacke -> Baumenü
+       4. Kaputte Spitzhacke -> Abbrissmenü
 
 * Status: \[  ]
 
